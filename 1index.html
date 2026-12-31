@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>有球必應｜長輩健腦注意力挑戰</title>
+  <title>有球必應｜長輩健腦注意力挑戰（參數設定版）</title>
   <!-- 載入 Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 載入繁體中文清晰字體 Noto Sans TC -->
@@ -141,6 +141,7 @@
       box-shadow: 0 2px 0 rgba(30, 58, 95, 0.22);
     }
 
+    /* 參數選項按鈕狀態 */
     .param-btn {
       transition: all 0.15s ease;
     }
@@ -150,15 +151,22 @@
       border-color: #1E3A5F;
       box-shadow: 0 4px 10px rgba(30, 58, 95, 0.22);
     }
+    .param-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col px-3 py-4 sm:px-6 sm:py-6">
+<body class="min-h-screen flex flex-col px-3 py-4 sm:px-6 sm:py-6 pb-16 sm:pb-20">
 
   <!-- 唯一一個頂部列 <header>：不使用 fixed/sticky，右側只保留音效開關 -->
-  <header class="w-full max-w-3xl mx-auto flex items-center justify-between gap-2 mb-4">
-    <div class="flex items-center gap-2 min-w-0">
+  <header class="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 mb-5">
+    <div class="flex items-center gap-2.5 min-w-0">
       <span class="text-2xl sm:text-3xl shrink-0" aria-hidden="true">🏀</span>
-      <span class="font-black text-lg sm:text-xl text-[#1E3A5F] truncate">有球必應</span>
+      <span class="font-black text-lg sm:text-2xl text-[#1E3A5F] truncate">有球必應</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-[#1E3A5F]/10 text-[#1E3A5F] font-bold text-xs sm:text-sm shrink-0">
+        參數設定版
+      </span>
     </div>
 
     <div class="flex items-center shrink-0">
@@ -174,203 +182,220 @@
     </div>
   </header>
 
-  <!-- 主內容區 -->
-  <main class="w-full max-w-3xl mx-auto flex-1 flex flex-col">
+  <!-- 主內容區：桌面版左右兩欄分離（左：參數設定面板，右：遊戲主畫面） -->
+  <main class="w-full max-w-6xl mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- ==================== 畫面 1：首頁卡片 ==================== -->
-    <section id="screen-home" class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-5 sm:p-7 flex flex-col gap-5">
-      <div class="text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 text-[#EA580C] font-black text-sm sm:text-base mb-2.5">
-          <span>長期照護管理｜主要能力：注意力</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-[#1E3A5F] tracking-tight leading-tight">
-          有球必應
-        </h1>
-        <p class="text-lg sm:text-xl font-bold text-[#1E3A5F]/80 mt-2">
-          長輩健腦注意力挑戰
-        </p>
+    <!-- ==================== 左欄：獨立參數控制面板 ==================== -->
+    <aside id="params-panel" class="lg:col-span-4 bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-5 sm:p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b-2 border-[#FAF8F5] pb-3">
+        <h2 class="text-xl font-black text-[#1E3A5F] flex items-center gap-2">
+          <span aria-hidden="true">⚙️</span>
+          <span>參數設定面板</span>
+        </h2>
+        <span id="params-lock-hint" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+          遊戲進行中鎖定
+        </span>
       </div>
 
-      <!-- 三句溫和清楚的操作規則卡片 -->
-      <div class="bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-4 sm:p-5 text-left">
-        <ol class="list-decimal list-inside space-y-1.5 text-base sm:text-lg font-bold text-[#1E3A5F] leading-relaxed">
-          <li>遊戲開始後連續倒數計時，各種球會隨機出現並在幾秒後自動消失。</li>
-          <li>籃球請按「滑鼠左鍵」，第三關的足球請按「滑鼠右鍵」，干擾球不用理它。</li>
-          <li>放輕鬆慢慢找，時間到就能看到今天的練習成果！</li>
-        </ol>
-      </div>
-
-      <!-- 4 項可調參數區塊（當網址有 ?locked=1 時將自動完全隱藏） -->
-      <div id="params-section" class="space-y-4">
-        <!-- 參數 1：關卡難度 -->
-        <div>
-          <h2 class="text-lg font-black text-[#1E3A5F] mb-2">1. 關卡難度</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button type="button" data-param="level" data-value="1" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-3 text-left sm:text-center cursor-pointer">
-              <div class="text-base sm:text-lg font-black">第一關（基礎）</div>
-              <div class="text-xs sm:text-sm opacity-85 mt-0.5">只點籃球、少量干擾球</div>
-            </button>
-            <button type="button" data-param="level" data-value="2" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-3 text-left sm:text-center cursor-pointer">
-              <div class="text-base sm:text-lg font-black">第二關（進階）</div>
-              <div class="text-xs sm:text-sm opacity-85 mt-0.5">只點籃球、較多干擾球</div>
-            </button>
-            <button type="button" data-param="level" data-value="3" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-3 text-left sm:text-center cursor-pointer">
-              <div class="text-base sm:text-lg font-black">第三關（挑戰）</div>
-              <div class="text-xs sm:text-sm opacity-85 mt-0.5">籃球左鍵、足球右鍵</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- 參數 2：停留時間（出現速度） -->
-        <div>
-          <h2 class="text-lg font-black text-[#1E3A5F] mb-2">2. 停留時間（出現速度）</h2>
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" data-param="stay" data-value="5000" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3 text-center cursor-pointer">
-              <div class="text-base sm:text-lg font-black">慢速</div>
-              <div class="text-xs sm:text-sm opacity-85">5.0 秒</div>
-            </button>
-            <button type="button" data-param="stay" data-value="3500" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3 text-center cursor-pointer">
-              <div class="text-base sm:text-lg font-black">中速</div>
-              <div class="text-xs sm:text-sm opacity-85">3.5 秒</div>
-            </button>
-            <button type="button" data-param="stay" data-value="2500" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3 text-center cursor-pointer">
-              <div class="text-base sm:text-lg font-black">快速</div>
-              <div class="text-xs sm:text-sm opacity-85">2.5 秒</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- 參數 3：遊戲時間 & 參數 4：提示模式 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <h2 class="text-lg font-black text-[#1E3A5F] mb-2">3. 遊戲時間</h2>
-            <div class="grid grid-cols-3 gap-2.5">
-              <button type="button" data-param="duration" data-value="45" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3 text-base sm:text-lg font-black text-center cursor-pointer">45 秒</button>
-              <button type="button" data-param="duration" data-value="60" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3 text-base sm:text-lg font-black text-center cursor-pointer">60 秒</button>
-              <button type="button" data-param="duration" data-value="90" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3 text-base sm:text-lg font-black text-center cursor-pointer">90 秒</button>
-            </div>
-          </div>
-          <div>
-            <h2 class="text-lg font-black text-[#1E3A5F] mb-2">4. 提示模式</h2>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" data-param="hint" data-value="true" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3 text-base sm:text-lg font-black text-center cursor-pointer">開啟提示</button>
-              <button type="button" data-param="hint" data-value="false" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3 text-base sm:text-lg font-black text-center cursor-pointer">關閉提示</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 參數選單外面的最下方：大尺寸暖橘色開始遊戲按鈕 -->
-      <button
-        id="btn-start"
-        type="button"
-        class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#c2410c] text-white font-black text-2xl sm:text-3xl py-4 sm:py-5 cursor-pointer flex items-center justify-center gap-3 mt-1"
-      >
-        <span>開始遊戲 ▶</span>
-      </button>
-    </section>
-
-    <!-- ==================== 畫面 2：遊戲進行畫面 ==================== -->
-    <section id="screen-game" class="hidden flex flex-col gap-3">
-      <!-- 遊戲頂部狀態列 -->
-      <div class="bg-white rounded-2xl border-2 border-[#1E3A5F]/15 px-3 py-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span id="time-badge" class="bg-[#EA580C] text-white font-black px-3.5 py-1.5 rounded-xl text-base sm:text-xl tabular-nums">
-            剩餘 60 秒
-          </span>
-          <span class="bg-emerald-50 border-2 border-[#059669]/30 text-[#1E3A5F] font-black px-3 py-1 rounded-xl text-base sm:text-xl">
-            得分：<strong id="game-score" class="text-[#059669]">0</strong>
-          </span>
-          <span id="target-rule-tag" class="bg-slate-100 border border-[#1E3A5F]/15 text-[#1E3A5F] font-black px-3 py-1 rounded-xl text-sm sm:text-base">
-            目標：籃球左鍵
-          </span>
-        </div>
-        <button
-          id="btn-quit-game"
-          type="button"
-          class="px-3.5 py-1.5 rounded-xl bg-[#FAF8F5] border-2 border-[#1E3A5F]/20 text-[#1E3A5F] font-bold text-sm sm:text-base cursor-pointer active:scale-95"
-        >
-          返回首頁
-        </button>
-      </div>
-
-      <!-- 開放式大範圍隨機畫布 -->
-      <div class="relative bg-white rounded-3xl border-2 border-[#1E3A5F]/15 shadow-md overflow-hidden flex flex-col">
-        <!-- 連續倒數進度條 -->
-        <div class="w-full h-3.5 bg-slate-200">
-          <div id="timer-bar" class="h-full bg-[#EA580C] transition-all duration-150 ease-linear" style="width: 100%;"></div>
-        </div>
-
-        <!-- 隨機彈出與淡出消失舞台 -->
-        <div
-          id="playground"
-          class="h-[440px] sm:h-[500px] relative overflow-hidden bg-[#FAF8F5] rounded-b-3xl"
-        >
-          <!-- 球體由 JS 動態隨機定位插入 -->
-          <div id="feedback-layer" class="pointer-events-none absolute top-4 left-0 right-0 flex justify-center px-4 z-30"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 畫面 3：結算統計畫面 ==================== -->
-    <section id="screen-result" class="hidden bg-white rounded-3xl shadow-md border-2 border-[#059669]/30 p-6 sm:p-8 text-center flex flex-col gap-6">
+      <!-- 參數 1：關卡難度 -->
       <div>
-        <div class="text-6xl mb-2" id="result-emoji" aria-hidden="true">🎉</div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#1E3A5F]">練習完成！你做得真棒！</h2>
-        <p id="result-message" class="text-lg sm:text-xl font-bold text-[#1E3A5F]/80 mt-2">
-          每天輕鬆動動腦，專注力越來越敏銳！
-        </p>
-      </div>
-
-      <!-- 四項統計卡片：正確點擊、漏掉次數、誤按提醒、正確率 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-4 sm:p-6">
-        <div>
-          <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">正確點擊</div>
-          <div class="text-2xl sm:text-3xl font-black text-[#059669] mt-1">
-            <span id="res-hits">0</span><span class="text-base text-[#1E3A5F]"> 次</span>
-          </div>
-        </div>
-        <div>
-          <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">漏掉次數</div>
-          <div class="text-2xl sm:text-3xl font-black text-[#1E3A5F] mt-1">
-            <span id="res-misses">0</span><span class="text-base text-[#1E3A5F]/75"> 次</span>
-          </div>
-        </div>
-        <div>
-          <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">誤按提醒</div>
-          <div class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">
-            <span id="res-wrong">0</span><span class="text-base text-[#1E3A5F]/75"> 次</span>
-          </div>
-        </div>
-        <div>
-          <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">正確率</div>
-          <div class="text-2xl sm:text-3xl font-black text-[#EA580C] mt-1" id="res-accuracy">0%</div>
+        <h3 class="text-base sm:text-lg font-black text-[#1E3A5F] mb-2">1. 關卡難度</h3>
+        <div class="flex flex-col gap-2">
+          <button type="button" data-param="level" data-value="1" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-2.5 text-left cursor-pointer">
+            <div class="text-base font-black">第一關（基礎）</div>
+            <div class="text-xs opacity-85">只點籃球、少量干擾球</div>
+          </button>
+          <button type="button" data-param="level" data-value="2" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-2.5 text-left cursor-pointer">
+            <div class="text-base font-black">第二關（進階）</div>
+            <div class="text-xs opacity-85">只點籃球、較多干擾球</div>
+          </button>
+          <button type="button" data-param="level" data-value="3" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-2.5 text-left cursor-pointer">
+            <div class="text-base font-black">第三關（挑戰）</div>
+            <div class="text-xs opacity-85">籃球左鍵、足球右鍵</div>
+          </button>
         </div>
       </div>
 
-      <!-- 按鈕區 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <!-- 參數 2：停留時間（出現速度） -->
+      <div>
+        <h3 class="text-base sm:text-lg font-black text-[#1E3A5F] mb-2">2. 停留時間（出現速度）</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-param="stay" data-value="5000" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-2.5 text-center cursor-pointer">
+            <div class="text-sm sm:text-base font-black">慢速</div>
+            <div class="text-xs opacity-85">5.0 秒</div>
+          </button>
+          <button type="button" data-param="stay" data-value="3500" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-2.5 text-center cursor-pointer">
+            <div class="text-sm sm:text-base font-black">中速</div>
+            <div class="text-xs opacity-85">3.5 秒</div>
+          </button>
+          <button type="button" data-param="stay" data-value="2500" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-2.5 text-center cursor-pointer">
+            <div class="text-sm sm:text-base font-black">快速</div>
+            <div class="text-xs opacity-85">2.5 秒</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 參數 3：遊戲時間 -->
+      <div>
+        <h3 class="text-base sm:text-lg font-black text-[#1E3A5F] mb-2">3. 遊戲時間</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-param="duration" data-value="45" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-2.5 text-sm sm:text-base font-black text-center cursor-pointer">45 秒</button>
+          <button type="button" data-param="duration" data-value="60" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-2.5 text-sm sm:text-base font-black text-center cursor-pointer">60 秒</button>
+          <button type="button" data-param="duration" data-value="90" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-2.5 text-sm sm:text-base font-black text-center cursor-pointer">90 秒</button>
+        </div>
+      </div>
+
+      <!-- 參數 4：提示模式 -->
+      <div>
+        <h3 class="text-base sm:text-lg font-black text-[#1E3A5F] mb-2">4. 提示模式</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-param="hint" data-value="true" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-2.5 text-sm sm:text-base font-black text-center cursor-pointer">開啟提示</button>
+          <button type="button" data-param="hint" data-value="false" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-2.5 text-sm sm:text-base font-black text-center cursor-pointer">關閉提示</button>
+        </div>
+      </div>
+
+      <!-- 當前參數摘要 -->
+      <div class="rounded-2xl bg-[#FAF8F5] border border-[#1E3A5F]/15 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#1E3A5F]/85 leading-relaxed">
+        目前設定：<span id="summary-text" class="text-[#EA580C] font-black">第二關（進階）｜中速 3.5 秒｜60 秒｜開啟提示</span>
+      </div>
+    </aside>
+
+    <!-- ==================== 右欄：遊戲主畫面（首頁／進行中／結算） ==================== -->
+    <div class="lg:col-span-8 w-full flex flex-col">
+
+      <!-- 畫面 1：乾淨的開始畫面（只有標題、副標題、三句規則與開始遊戲按鈕） -->
+      <section id="screen-home" class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-10 flex flex-col gap-6">
+        <div class="text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 text-[#EA580C] font-black text-sm sm:text-base mb-3">
+            <span>長期照護管理｜主要能力：注意力</span>
+          </div>
+          <h1 class="text-4xl sm:text-6xl font-black text-[#1E3A5F] tracking-tight leading-tight">
+            有球必應
+          </h1>
+          <p class="text-xl sm:text-2xl font-bold text-[#1E3A5F]/80 mt-2">
+            長輩健腦注意力挑戰
+          </p>
+        </div>
+
+        <!-- 三句簡單清楚的操作規則 -->
+        <div class="bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-5 sm:p-6 text-left">
+          <ol class="list-decimal list-inside space-y-2.5 text-lg sm:text-xl font-bold text-[#1E3A5F] leading-relaxed">
+            <li>遊戲開始後連續倒數計時，各種球會隨機出現並在幾秒後自動消失。</li>
+            <li>籃球請按「滑鼠左鍵」，第三關的足球請按「滑鼠右鍵」，干擾球不用理它。</li>
+            <li>放輕鬆慢慢找，時間到就能看到今天的練習成果！</li>
+          </ol>
+        </div>
+
+        <!-- 大型暖橘色開始遊戲按鈕 -->
         <button
-          id="btn-play-again"
+          id="btn-start"
           type="button"
-          class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#c2410c] text-white font-black text-xl sm:text-2xl py-4 cursor-pointer"
+          class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#c2410c] text-white font-black text-2xl sm:text-3xl py-5 sm:py-6 cursor-pointer flex items-center justify-center gap-3 mt-1"
         >
-          再玩一次
+          <span>開始遊戲 ▶</span>
         </button>
-        <button
-          id="btn-back-home"
-          type="button"
-          class="w-full rounded-3xl bg-[#FAF8F5] hover:bg-slate-100 border-2 border-[#1E3A5F]/25 text-[#1E3A5F] font-black text-xl sm:text-2xl py-4 cursor-pointer active:scale-[0.98]"
-        >
-          回首頁
-        </button>
-      </div>
-    </section>
+      </section>
 
+      <!-- 畫面 2：遊戲進行畫面 -->
+      <section id="screen-game" class="hidden flex flex-col gap-3">
+        <!-- 遊戲頂部狀態列 -->
+        <div class="bg-white rounded-2xl border-2 border-[#1E3A5F]/15 px-3 py-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span id="time-badge" class="bg-[#EA580C] text-white font-black px-3.5 py-1.5 rounded-xl text-base sm:text-xl tabular-nums">
+              剩餘 60 秒
+            </span>
+            <span class="bg-emerald-50 border-2 border-[#059669]/30 text-[#1E3A5F] font-black px-3 py-1 rounded-xl text-base sm:text-xl">
+              得分：<strong id="game-score" class="text-[#059669]">0</strong>
+            </span>
+            <span id="target-rule-tag" class="bg-slate-100 border border-[#1E3A5F]/15 text-[#1E3A5F] font-black px-3 py-1 rounded-xl text-sm sm:text-base">
+              目標：籃球左鍵
+            </span>
+          </div>
+          <button
+            id="btn-quit-game"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-[#FAF8F5] border-2 border-[#1E3A5F]/20 text-[#1E3A5F] font-bold text-sm sm:text-base cursor-pointer active:scale-95"
+          >
+            返回首頁
+          </button>
+        </div>
+
+        <!-- 開放式大範圍隨機畫布 -->
+        <div class="relative bg-white rounded-3xl border-2 border-[#1E3A5F]/15 shadow-md overflow-hidden flex flex-col">
+          <!-- 連續倒數進度條 -->
+          <div class="w-full h-3.5 bg-slate-200">
+            <div id="timer-bar" class="h-full bg-[#EA580C] transition-all duration-150 ease-linear" style="width: 100%;"></div>
+          </div>
+
+          <!-- 隨機彈出與淡出消失舞台 -->
+          <div
+            id="playground"
+            class="h-[440px] sm:h-[500px] relative overflow-hidden bg-[#FAF8F5] rounded-b-3xl"
+          >
+            <!-- 球體由 JS 動態隨機定位插入 -->
+            <div id="feedback-layer" class="pointer-events-none absolute top-4 left-0 right-0 flex justify-center px-4 z-30"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 畫面 3：結算統計畫面 -->
+      <section id="screen-result" class="hidden bg-white rounded-3xl shadow-md border-2 border-[#059669]/30 p-6 sm:p-8 text-center flex flex-col gap-6">
+        <div>
+          <div class="text-6xl mb-2" id="result-emoji" aria-hidden="true">🎉</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#1E3A5F]">練習完成！你做得真棒！</h2>
+          <p id="result-message" class="text-lg sm:text-xl font-bold text-[#1E3A5F]/80 mt-2">
+            每天輕鬆動動腦，專注力越來越敏銳！
+          </p>
+        </div>
+
+        <!-- 四項統計卡片：得分/正確點擊、總出現目標、命中率、平均反應時間 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-4 sm:p-6">
+          <div>
+            <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">得分 / 正確點擊</div>
+            <div class="text-2xl sm:text-3xl font-black text-[#059669] mt-1">
+              <span id="res-hits">0</span><span class="text-base text-[#1E3A5F]"> 次</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">總出現目標</div>
+            <div class="text-2xl sm:text-3xl font-black text-[#1E3A5F] mt-1">
+              <span id="res-total">0</span><span class="text-base text-[#1E3A5F]/75"> 個</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">命中率</div>
+            <div class="text-2xl sm:text-3xl font-black text-[#EA580C] mt-1" id="res-accuracy">0%</div>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-bold text-[#1E3A5F]/75">平均反應時間</div>
+            <div class="text-2xl sm:text-3xl font-black text-[#1E3A5F] mt-1" id="res-avg-rt">-</div>
+          </div>
+        </div>
+
+        <!-- 按鈕區 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            id="btn-play-again"
+            type="button"
+            class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#c2410c] text-white font-black text-xl sm:text-2xl py-4 cursor-pointer"
+          >
+            再玩一次
+          </button>
+          <button
+            id="btn-back-home"
+            type="button"
+            class="w-full rounded-3xl bg-[#FAF8F5] hover:bg-slate-100 border-2 border-[#1E3A5F]/25 text-[#1E3A5F] font-black text-xl sm:text-2xl py-4 cursor-pointer active:scale-[0.98]"
+          >
+            回首頁
+          </button>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <!-- 參考來源卡片：手機版自然排在內容最下方，電腦版固定左下角 -->
-  <aside class="mt-6 sm:mt-0 sm:fixed sm:bottom-3 sm:left-3 z-40 w-full sm:w-auto max-w-3xl mx-auto sm:mx-0" aria-label="參考來源">
+  <aside class="mt-6 sm:mt-0 sm:fixed sm:bottom-3 sm:left-3 z-40 w-full sm:w-auto max-w-6xl mx-auto sm:mx-0" aria-label="參考來源">
     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1E3A5F]/20 shadow-md text-xs sm:text-sm leading-snug">
       <span class="font-bold text-[#1E3A5F]/75 shrink-0">參考來源：</span>
       <a
@@ -388,13 +413,9 @@
     document.addEventListener('DOMContentLoaded', () => {
       /**
        * ==========================================
-       * 1. 遊戲狀態與 URL 鎖定模式 (?locked=1)
+       * 1. 遊戲狀態管理（預設：第二關、中速 3.5 秒、60 秒、開啟提示）
        * ==========================================
        */
-      const urlParams = new URLSearchParams(window.location.search);
-      const isLockedMode = urlParams.get('locked') === '1';
-
-      // 預設參數：第二關（進階）、中速（3.5 秒）、60 秒倒數、開啟提示
       const state = {
         level: 2,
         stay: 3500,
@@ -407,6 +428,7 @@
         hits: 0,
         misses: 0,
         wrongCount: 0,
+        reactionTimesMs: [],
 
         mainTimerId: null,
         spawnTimerId: null,
@@ -415,14 +437,32 @@
 
       let nextBallId = 1;
 
-      // 若網址包含 ?locked=1，強制鎖死預設值並完全隱藏參數區塊
-      const paramsSection = document.getElementById('params-section');
-      if (isLockedMode && paramsSection) {
-        state.level = 2;
-        state.stay = 3500;
-        state.duration = 60;
-        state.hint = true;
-        paramsSection.classList.add('hidden');
+      const levelLabels = {
+        1: '第一關（基礎）',
+        2: '第二關（進階）',
+        3: '第三關（挑戰）'
+      };
+      const stayLabels = {
+        5000: '慢速 5.0 秒',
+        3500: '中速 3.5 秒',
+        2500: '快速 2.5 秒'
+      };
+
+      function updateSummaryText() {
+        const summary = document.getElementById('summary-text');
+        if (!summary) return;
+        const hintLabel = state.hint ? '開啟提示' : '關閉提示';
+        summary.textContent = `${levelLabels[state.level]}｜${stayLabels[state.stay]}｜${state.duration} 秒｜${hintLabel}`;
+      }
+
+      function setParamsDisabled(disabled) {
+        document.querySelectorAll('.param-btn').forEach(btn => {
+          btn.disabled = disabled;
+        });
+        const lockHint = document.getElementById('params-lock-hint');
+        if (lockHint) {
+          lockHint.classList.toggle('hidden', !disabled);
+        }
       }
 
       /**
@@ -444,7 +484,6 @@
         return audioCtx;
       }
 
-      // 點中目標球：柔和溫暖加分咚聲和弦
       function playHitChord() {
         try {
           const ctx = getAudioCtx();
@@ -467,7 +506,6 @@
         } catch (e) {}
       }
 
-      // 誤按提醒：柔和中性低音
       function playGentleNeutral() {
         try {
           const ctx = getAudioCtx();
@@ -488,7 +526,6 @@
         } catch (e) {}
       }
 
-      // 結算柔和和弦
       function playFinishChord() {
         try {
           const ctx = getAudioCtx();
@@ -585,13 +622,12 @@
         Object.entries(screens).forEach(([key, el]) => {
           el.classList.toggle('hidden', key !== name);
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // 參數按鈕選擇（僅在非鎖定模式生效）
+      // 參數按鈕切換
       document.querySelectorAll('.param-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (isLockedMode) return;
+          if (state.isPlaying) return;
           const param = btn.dataset.param;
           const val = btn.dataset.value;
 
@@ -603,6 +639,7 @@
           document.querySelectorAll(`.param-btn[data-param="${param}"]`).forEach(b => {
             b.classList.toggle('selected', b.dataset.value === val);
           });
+          updateSummaryText();
         });
       });
 
@@ -690,6 +727,7 @@
 
         const { type, isTarget } = pickBallType();
         const id = nextBallId++;
+        const spawnTime = performance.now();
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -746,6 +784,8 @@
           ballRecord.timers.forEach(t => clearTimeout(t));
           ballRecord.timers = [];
 
+          const rt = Math.max(50, Math.round(performance.now() - spawnTime));
+          state.reactionTimesMs.push(rt);
           state.hits++;
           scoreEl.textContent = String(state.hits);
 
@@ -837,7 +877,9 @@
         state.hits = 0;
         state.misses = 0;
         state.wrongCount = 0;
+        state.reactionTimesMs = [];
 
+        setParamsDisabled(true);
         scoreEl.textContent = '0';
         feedbackLayer.innerHTML = '';
 
@@ -871,6 +913,7 @@
       function finishGame() {
         state.isPlaying = false;
         clearAllTimers();
+        setParamsDisabled(false);
         playFinishChord();
 
         const totalTargetsSeen = state.hits + state.misses;
@@ -878,10 +921,16 @@
           ? Math.round((state.hits / totalTargetsSeen) * 100)
           : 0;
 
+        let avgRtText = '-';
+        if (state.reactionTimesMs.length > 0) {
+          const sum = state.reactionTimesMs.reduce((acc, v) => acc + v, 0);
+          avgRtText = `${(sum / state.reactionTimesMs.length / 1000).toFixed(2)} 秒`;
+        }
+
         document.getElementById('res-hits').textContent = String(state.hits);
-        document.getElementById('res-misses').textContent = String(state.misses);
-        document.getElementById('res-wrong').textContent = String(state.wrongCount);
+        document.getElementById('res-total').textContent = String(totalTargetsSeen);
         document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+        document.getElementById('res-avg-rt').textContent = avgRtText;
 
         const msgEl = document.getElementById('result-message');
         const emojiEl = document.getElementById('result-emoji');
@@ -900,15 +949,18 @@
         showScreen('result');
       }
 
-      // 安全綁定所有按鈕事件
+      // 綁定所有按鈕事件
       document.getElementById('btn-start').addEventListener('click', startGame);
       document.getElementById('btn-quit-game').addEventListener('click', () => {
         state.isPlaying = false;
         clearAllTimers();
+        setParamsDisabled(false);
         showScreen('home');
       });
       document.getElementById('btn-play-again').addEventListener('click', startGame);
       document.getElementById('btn-back-home').addEventListener('click', () => showScreen('home'));
+
+      updateSummaryText();
     });
   </script>
 </body>
