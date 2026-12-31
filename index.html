@@ -175,23 +175,23 @@
       <!-- 靜音開關 -->
       <button
         id="btn-sound-toggle"
+  <!-- 頂部工具列：標題 + 音效開關 -->
+  <header class="w-full max-w-4xl flex items-center justify-between gap-2 mb-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="text-2xl sm:text-3xl shrink-0" aria-hidden="true">🏀</span>
+      <span class="font-black text-lg sm:text-xl text-[#1E3A5F] truncate">有球必應</span>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- 靜音開關（只保留此按鈕） -->
+      <button
+        id="btn-sound-toggle"
         type="button"
         aria-label="切換音效"
         class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-white border-2 border-[#1E3A5F]/20 text-[#1E3A5F] font-bold text-sm sm:text-base shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
       >
         <span id="sound-icon">🔊</span>
         <span id="sound-label" class="hidden sm:inline">音效開</span>
-      </button>
-
-      <!-- 可調參數 / 已鎖定 切換按鈕 -->
-      <button
-        id="btn-lock-toggle"
-        type="button"
-        aria-label="切換參數鎖定狀態"
-        class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-white border-2 border-[#1E3A5F]/20 text-[#1E3A5F] font-bold text-sm sm:text-base shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
-      >
-        <span id="lock-icon">🔓</span>
-        <span id="lock-label">可調參數</span>
       </button>
     </div>
   </header>
@@ -292,8 +292,8 @@
         </div>
         <p id="locked-summary" class="text-lg sm:text-xl font-black text-[#1E3A5F]">
           第一關（基礎）｜慢速（5.0 秒）｜60 秒｜開啟提示
-        </p>
-      </div>
+      <!-- 鎖定模式摘要區（徹底隱藏，鎖定模式只顯示標題、規則與開始按鈕） -->
+      <div id="locked-panel" class="hidden"></div>
 
       <!-- 開始遊戲按鈕 -->
       <button
@@ -629,41 +629,43 @@
     function updateLockedUI() {
       const settingsPanel = document.getElementById('settings-panel');
       const lockedPanel = document.getElementById('locked-panel');
-      const lockIcon = document.getElementById('lock-icon');
-      const lockLabel = document.getElementById('lock-label');
-      const lockBtn = document.getElementById('btn-lock-toggle');
 
-      settingsPanel.classList.toggle('hidden', state.locked);
-      lockedPanel.classList.toggle('hidden', !state.locked);
-
-      document.getElementById('locked-summary').textContent =
-        `${LEVEL_LABELS[state.level]}｜${STAY_LABELS[state.stay]}｜${state.duration} 秒｜${state.hint ? '開啟提示' : '關閉提示'}`;
-
-      if (state.locked) {
-        lockIcon.textContent = '🔒';
-        lockLabel.textContent = '已鎖定';
-        lockBtn.classList.add('bg-emerald-50', 'border-[#059669]', 'text-[#059669]');
-        lockBtn.classList.remove('bg-white', 'border-[#1E3A5F]/20', 'text-[#1E3A5F]');
-      } else {
-        lockIcon.textContent = '🔓';
-        lockLabel.textContent = '可調參數';
-        lockBtn.classList.remove('bg-emerald-50', 'border-[#059669]', 'text-[#059669]');
-        lockBtn.classList.add('bg-white', 'border-[#1E3A5F]/20', 'text-[#1E3A5F]');
+      // 鎖定模式下：完全隱藏 4 項參數設定區與摘要區
+      if (settingsPanel) {
+        settingsPanel.classList.toggle('hidden', state.locked);
+      }
+      if (lockedPanel) {
+        lockedPanel.classList.add('hidden');
       }
     }
 
-    // 檢查網址是否帶有 ?locked=1
+    // 檢查網址參數（嚴格支援 GitHub Pages 雙版本連結）
     (function initFromURL() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('locked') === '1') {
+      const isLocked = params.get('locked') === '1';
+
+      if (isLocked) {
         state.locked = true;
+        // 固定預設值，若網址另有帶 level/stay/time/hint 也可讀取
+        const qLevel = Number(params.get('level'));
+        const qStay = Number(params.get('stay'));
+        const qTime = Number(params.get('time'));
+        const qHint = params.get('hint');
+
+        state.level = [1, 2, 3].includes(qLevel) ? qLevel : 1;
+        state.stay = [5000, 3500, 2500].includes(qStay) ? qStay : 5000;
+        state.duration = [45, 60, 90].includes(qTime) ? qTime : 60;
+        state.hint = qHint === 'false' || qHint === '0' ? false : true;
+      } else {
+        state.locked = false;
       }
       updateLockedUI();
     })();
 
-    // 參數選擇綁定
+    // 參數選擇綁定（鎖定模式下忽略點擊）
     document.querySelectorAll('.param-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (state.locked) return;
         const param = btn.dataset.param;
         const val = btn.dataset.value;
 
@@ -684,12 +686,6 @@
       state.muted = !state.muted;
       document.getElementById('sound-icon').textContent = state.muted ? '🔇' : '🔊';
       document.getElementById('sound-label').textContent = state.muted ? '已靜音' : '音效開';
-    });
-
-    // 參數鎖定切換
-    document.getElementById('btn-lock-toggle').addEventListener('click', () => {
-      state.locked = !state.locked;
-      updateLockedUI();
     });
 
     /**
