@@ -6,7 +6,7 @@
   <title>有球必應｜長輩健腦注意力挑戰</title>
   <!-- 載入 Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入繁體中文清晰字體 Noto Sans TC -->
+  <!-- 載入清晰繁體中文字體 Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -40,17 +40,17 @@
     /* 球體柔和彈出動畫 */
     @keyframes ballPop {
       0% { transform: scale(0.25); opacity: 0; }
-      70% { transform: scale(1.08); opacity: 1; }
+      70% { transform: scale(1.1); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-ball-pop {
-      animation: ballPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: ballPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     /* 球體時間到：柔和縮小淡出 */
     @keyframes ballFadeOut {
       0% { transform: scale(1); opacity: 1; }
-      100% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(0.35); opacity: 0; }
     }
     .animate-ball-fade {
       animation: ballFadeOut 0.35s ease-in forwards;
@@ -60,7 +60,7 @@
     /* 球體點擊正確：打勾放大後消失 */
     @keyframes ballFound {
       0% { transform: scale(1); opacity: 1; }
-      45% { transform: scale(1.18); opacity: 1; }
+      45% { transform: scale(1.22); opacity: 1; }
       100% { transform: scale(0.45); opacity: 0; }
     }
     .animate-ball-found {
@@ -68,11 +68,11 @@
       pointer-events: none;
     }
 
-    /* 點到干擾球或按錯左右鍵：柔和輕微抖動 */
+    /* 點到干擾球或按錯鍵：溫和抖動 */
     @keyframes ballWobble {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px) rotate(-5deg); }
-      40% { transform: translateX(8px) rotate(5deg); }
+      20% { transform: translateX(-8px) rotate(-6deg); }
+      40% { transform: translateX(8px) rotate(6deg); }
       60% { transform: translateX(-5px) rotate(-3deg); }
       80% { transform: translateX(5px) rotate(3deg); }
     }
@@ -80,10 +80,21 @@
       animation: ballWobble 0.4s ease-in-out;
     }
 
-    /* 消失前最後 1 秒的微微提示 */
+    /* 誤按時畫布輕微左右溫和晃動 */
+    @keyframes canvasShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    .animate-canvas-shake {
+      animation: canvasShake 0.3s ease-in-out;
+    }
+
+    /* 消失前最後 1 秒的呼吸提醒 */
     @keyframes ballExpiring {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(0.92); }
+      50% { opacity: 0.58; transform: scale(0.92); }
     }
     .animate-ball-expiring {
       animation: ballExpiring 0.45s ease-in-out infinite;
@@ -91,12 +102,12 @@
 
     /* 提示模式：目標球外框柔和發光呼吸環 */
     @keyframes hintGlowOrange {
-      0%, 100% { box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.35), 0 0 20px rgba(234, 88, 12, 0.45); }
-      50% { box-shadow: 0 0 0 11px rgba(234, 88, 12, 0.16), 0 0 30px rgba(234, 88, 12, 0.7); }
+      0%, 100% { box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.35), 0 0 18px rgba(234, 88, 12, 0.45); }
+      50% { box-shadow: 0 0 0 11px rgba(234, 88, 12, 0.16), 0 0 28px rgba(234, 88, 12, 0.68); }
     }
     @keyframes hintGlowGreen {
-      0%, 100% { box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.35), 0 0 20px rgba(5, 150, 105, 0.45); }
-      50% { box-shadow: 0 0 0 11px rgba(5, 150, 105, 0.16), 0 0 30px rgba(5, 150, 105, 0.7); }
+      0%, 100% { box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.35), 0 0 18px rgba(5, 150, 105, 0.45); }
+      50% { box-shadow: 0 0 0 11px rgba(5, 150, 105, 0.16), 0 0 28px rgba(5, 150, 105, 0.68); }
     }
     .glow-orange {
       animation: hintGlowOrange 1.15s ease-in-out infinite;
@@ -105,10 +116,10 @@
       animation: hintGlowGreen 1.15s ease-in-out infinite;
     }
 
-    /* 頂部中央醒目回饋橫幅彈出動畫 */
+    /* 畫布上方回饋橫幅動畫 */
     @keyframes feedbackPop {
-      0% { transform: translateY(10px) scale(0.88); opacity: 0; }
-      16% { transform: translateY(0) scale(1.05); opacity: 1; }
+      0% { transform: translateY(10px) scale(0.9); opacity: 0; }
+      15% { transform: translateY(0) scale(1.04); opacity: 1; }
       82% { transform: translateY(-4px) scale(1); opacity: 1; }
       100% { transform: translateY(-14px) scale(0.95); opacity: 0; }
     }
@@ -120,7 +131,7 @@
     @keyframes floatUp {
       0% { transform: translate(-50%, 0) scale(0.85); opacity: 0; }
       20% { transform: translate(-50%, -18px) scale(1.08); opacity: 1; }
-      100% { transform: translate(-50%, -62px) scale(1); opacity: 0; }
+      100% { transform: translate(-50%, -64px) scale(1); opacity: 0; }
     }
     .animate-float-up {
       animation: floatUp 1.05s ease-out forwards;
@@ -137,12 +148,12 @@
     }
 
     /* 參數即時更新狀態列高亮動畫 */
-    @keyframes statusFlash {
-      0% { background-color: #D1FAE5; border-color: #059669; transform: scale(1.015); }
-      100% { background-color: #FAF8F5; border-color: rgba(30, 58, 95, 0.18); transform: scale(1); }
+    @keyframes flashGreen {
+      0% { background-color: #D1FAE5; transform: scale(1.02); }
+      100% { background-color: #FAF8F5; transform: scale(1); }
     }
-    .animate-status-flash {
-      animation: statusFlash 0.65s ease-out;
+    .animate-flash-green {
+      animation: flashGreen 0.55s ease-out;
     }
 
     /* 畫布內隨機位置的球體按鈕 */
@@ -159,7 +170,7 @@
       transition: transform 0.12s ease;
     }
     .playground-ball:hover {
-      transform: scale(1.07);
+      transform: scale(1.08);
     }
     .playground-ball:active {
       transform: scale(0.92);
@@ -167,12 +178,12 @@
 
     /* 大按鈕立體觸感 */
     .btn-3d {
-      box-shadow: 0 6px 0 rgba(30, 58, 95, 0.22);
+      box-shadow: 0 6px 0 rgba(30, 58, 95, 0.24);
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
     .btn-3d:active:not(:disabled) {
       transform: translateY(4px);
-      box-shadow: 0 2px 0 rgba(30, 58, 95, 0.22);
+      box-shadow: 0 2px 0 rgba(30, 58, 95, 0.24);
     }
 
     /* 參數選項按鈕狀態 */
@@ -183,14 +194,14 @@
       background-color: #1E3A5F;
       color: #FFFFFF;
       border-color: #1E3A5F;
-      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+      box-shadow: 0 4px 10px rgba(30, 58, 95, 0.22);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col px-3 py-4 sm:px-6 sm:py-6 pb-20 sm:pb-24">
 
-  <!-- 唯一一個頂部列 <header>：左側放大標題、右側只保留「音效開／靜音」按鈕 -->
-  <header class="w-full max-w-4xl mx-auto flex items-center justify-between gap-3 mb-4">
+  <!-- 唯一一個頂部列 <header>（不使用 fixed/sticky，右側僅保留音效開關） -->
+  <header class="w-full max-w-3xl mx-auto flex items-center justify-between gap-3 mb-5">
     <div class="flex items-center gap-2.5 min-w-0">
       <span class="text-3xl sm:text-4xl shrink-0" aria-hidden="true">🏀</span>
       <span class="font-black text-2xl sm:text-3xl text-[#1E3A5F] truncate">有球必應</span>
@@ -209,148 +220,130 @@
     </div>
   </header>
 
-  <!-- 主內容區：自然流式排版，絕不裁切任何按鈕 -->
-  <main class="w-full max-w-4xl mx-auto flex-1 flex flex-col">
+  <!-- 主內容區：自然流式排版（不使用 overflow-hidden 或 h-screen，確保開始按鈕絕不裁切） -->
+  <main class="w-full max-w-3xl mx-auto flex-1 flex flex-col">
 
-    <!-- ==================== 第一頁（上方）：滿版極簡首頁 #screen-start ==================== -->
-    <section id="screen-start" class="min-h-[82vh] flex flex-col justify-center">
-      <div class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-10 flex flex-col gap-7">
-        <div class="text-center">
-          <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-100 text-[#EA580C] font-black text-base sm:text-xl mb-4">
-            <span>長期照護管理｜主要能力：注意力</span>
-          </div>
-          <h1 class="text-5xl sm:text-6xl font-black text-[#1E3A5F] tracking-tight leading-tight">
-            有球必應
-          </h1>
-          <p class="text-2xl sm:text-3xl font-bold text-[#1E3A5F]/85 mt-3">
-            長輩健腦注意力挑戰
-          </p>
+    <!-- ==================== 第一頁（上方）：極簡開始畫面 #screen-start ==================== -->
+    <section id="screen-start" class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-10 flex flex-col gap-7">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-100 text-[#EA580C] font-black text-base sm:text-xl mb-4">
+          <span>長期照護管理｜主要能力：注意力</span>
         </div>
-
-        <!-- 放大字體的三句簡單規則 -->
-        <div class="bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-6 sm:p-8 text-left">
-          <ol class="list-decimal list-inside space-y-3.5 text-xl sm:text-2xl font-bold text-[#1E3A5F] leading-relaxed">
-            <li>遊戲開始後倒數計時，各種球會隨機出現並在幾秒後自動消失。</li>
-            <li>籃球請按「滑鼠左鍵」，第三關的足球請按「滑鼠右鍵」，干擾球不用理它。</li>
-            <li>放輕鬆慢慢找，時間到就能看到今天的練習成果！</li>
-          </ol>
-        </div>
-
-        <!-- 大型暖橘色「開始遊戲 ▶」按鈕 -->
-        <button
-          id="btn-start"
-          type="button"
-          class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#c2410c] text-white font-black text-3xl sm:text-4xl py-6 sm:py-7 cursor-pointer flex items-center justify-center gap-3 mt-1"
-        >
-          <span>開始遊戲 ▶</span>
-        </button>
+        <h1 class="text-5xl sm:text-6xl font-black text-[#1E3A5F] tracking-tight leading-tight">
+          有球必應
+        </h1>
+        <p class="text-2xl sm:text-3xl font-bold text-[#1E3A5F]/85 mt-3">
+          長輩健腦注意力挑戰
+        </p>
       </div>
 
-      <!-- 底部低調的「▼ 參數設定（進階）」錨點 -->
-      <div class="text-center mt-8">
-        <a
-          href="#screen-settings"
-          id="link-to-settings"
-          class="text-base sm:text-lg font-bold text-[#1E3A5F]/55 hover:text-[#1E3A5F] transition inline-block py-2 px-4 rounded-xl"
-        >
-          ▼ 參數設定（進階）
-        </a>
+      <!-- 三句放大字體簡單規則 -->
+      <div class="bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-6 sm:p-8 text-left">
+        <ol class="list-decimal list-inside space-y-3.5 text-xl sm:text-2xl font-bold text-[#1E3A5F] leading-relaxed">
+          <li>遊戲開始後倒數計時，各種球會隨機出現並在幾秒後自動消失。</li>
+          <li>籃球請按「滑鼠左鍵」，第三關的足球請按「滑鼠右鍵」，干擾球不用理它。</li>
+          <li>放輕鬆慢慢找，時間到就能看到今天的練習成果！</li>
+        </ol>
       </div>
+
+      <!-- 大型顯眼的暖橘色「開始遊戲 ▶」按鈕 -->
+      <button
+        id="btn-start"
+        type="button"
+        class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#c2410c] text-white font-black text-3xl sm:text-4xl py-6 sm:py-7 cursor-pointer flex items-center justify-center gap-3 mt-1"
+      >
+        <span>開始遊戲 ▶</span>
+      </button>
     </section>
 
-    <!-- ==================== 第二頁（下方）：獨立卡片區塊 #screen-settings ==================== -->
-    <section id="screen-settings" class="mt-20 sm:mt-28 bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-8 flex flex-col gap-7">
+    <!-- ==================== 第二頁（下方）：獨立參數設定區塊 #screen-settings ==================== -->
+    <section id="screen-settings" class="mt-20 sm:mt-24 bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-8 flex flex-col gap-6">
       <div class="border-b-2 border-[#FAF8F5] pb-4 text-center sm:text-left">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#1E3A5F] flex items-center justify-center sm:justify-start gap-2.5">
+        <h2 class="text-2xl sm:text-3xl font-black text-[#1E3A5F] flex items-center justify-center sm:justify-start gap-2">
           <span aria-hidden="true">⚙️</span>
           <span>參數設定（點選後即時生效）</span>
         </h2>
-        <p class="text-lg sm:text-xl font-bold text-[#1E3A5F]/75 mt-2">
+        <p class="text-base sm:text-lg font-bold text-[#1E3A5F]/75 mt-1">
           所有調整會立即套用，不需額外按下儲存或套用按鈕。
         </p>
       </div>
 
-      <!-- 參數 1：關卡難度 -->
+      <!-- 1. 關卡難度 -->
       <div>
-        <h3 class="text-xl sm:text-2xl font-black text-[#1E3A5F] mb-3">1. 關卡難度</h3>
+        <h3 class="text-lg sm:text-xl font-black text-[#1E3A5F] mb-2.5">1. 關卡難度</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button type="button" data-param="level" data-value="1" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-4 text-left sm:text-center cursor-pointer">
-            <div class="text-lg sm:text-xl font-black">第一關（基礎）</div>
-            <div class="text-sm sm:text-base opacity-85 mt-1">只點籃球、少量干擾球</div>
+          <button type="button" data-param="level" data-value="1" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-3.5 text-center cursor-pointer">
+            <div class="text-lg font-black">第一關（基礎）</div>
+            <div class="text-sm opacity-85 mt-0.5">只點籃球、少量干擾球</div>
           </button>
-          <button type="button" data-param="level" data-value="2" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-4 text-left sm:text-center cursor-pointer">
-            <div class="text-lg sm:text-xl font-black">第二關（進階）</div>
-            <div class="text-sm sm:text-base opacity-85 mt-1">只點籃球、較多干擾球</div>
+          <button type="button" data-param="level" data-value="2" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-3.5 text-center cursor-pointer">
+            <div class="text-lg font-black">第二關（進階）</div>
+            <div class="text-sm opacity-85 mt-0.5">只點籃球、較多干擾球</div>
           </button>
-          <button type="button" data-param="level" data-value="3" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-4 text-left sm:text-center cursor-pointer">
-            <div class="text-lg sm:text-xl font-black">第三關（挑戰）</div>
-            <div class="text-sm sm:text-base opacity-85 mt-1">籃球左鍵、足球右鍵</div>
+          <button type="button" data-param="level" data-value="3" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-4 py-3.5 text-center cursor-pointer">
+            <div class="text-lg font-black">第三關（挑戰）</div>
+            <div class="text-sm opacity-85 mt-0.5">籃球左鍵、足球右鍵</div>
           </button>
         </div>
       </div>
 
-      <!-- 參數 2：停留時間（出現速度） -->
+      <!-- 2. 停留時間（出現速度） -->
       <div>
-        <h3 class="text-xl sm:text-2xl font-black text-[#1E3A5F] mb-3">2. 停留時間（出現速度）</h3>
+        <h3 class="text-lg sm:text-xl font-black text-[#1E3A5F] mb-2.5">2. 停留時間（出現速度）</h3>
         <div class="grid grid-cols-3 gap-3">
-          <button type="button" data-param="stay" data-value="5000" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-4 text-center cursor-pointer">
-            <div class="text-lg sm:text-xl font-black">慢速</div>
-            <div class="text-sm sm:text-base opacity-85 mt-0.5">5.0 秒</div>
+          <button type="button" data-param="stay" data-value="5000" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3.5 text-center cursor-pointer">
+            <div class="text-lg font-black">慢速</div>
+            <div class="text-sm opacity-85">5.0 秒</div>
           </button>
-          <button type="button" data-param="stay" data-value="3500" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-4 text-center cursor-pointer">
-            <div class="text-lg sm:text-xl font-black">中速</div>
-            <div class="text-sm sm:text-base opacity-85 mt-0.5">3.5 秒</div>
+          <button type="button" data-param="stay" data-value="3500" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3.5 text-center cursor-pointer">
+            <div class="text-lg font-black">中速</div>
+            <div class="text-sm opacity-85">3.5 秒</div>
           </button>
-          <button type="button" data-param="stay" data-value="2500" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-4 text-center cursor-pointer">
-            <div class="text-lg sm:text-xl font-black">快速</div>
-            <div class="text-sm sm:text-base opacity-85 mt-0.5">2.5 秒</div>
+          <button type="button" data-param="stay" data-value="2500" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3.5 text-center cursor-pointer">
+            <div class="text-lg font-black">快速</div>
+            <div class="text-sm opacity-85">2.5 秒</div>
           </button>
         </div>
       </div>
 
-      <!-- 參數 3：遊戲時間 & 參數 4：提示模式 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- 3. 遊戲時間 & 4. 提示模式 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <h3 class="text-xl sm:text-2xl font-black text-[#1E3A5F] mb-3">3. 遊戲時間</h3>
-          <div class="grid grid-cols-3 gap-3">
-            <button type="button" data-param="duration" data-value="45" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-4 text-lg sm:text-xl font-black text-center cursor-pointer">45 秒</button>
-            <button type="button" data-param="duration" data-value="60" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-4 text-lg sm:text-xl font-black text-center cursor-pointer">60 秒</button>
-            <button type="button" data-param="duration" data-value="90" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-4 text-lg sm:text-xl font-black text-center cursor-pointer">90 秒</button>
+          <h3 class="text-lg sm:text-xl font-black text-[#1E3A5F] mb-2.5">3. 遊戲時間</h3>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-param="duration" data-value="45" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3.5 text-lg font-black text-center cursor-pointer">45 秒</button>
+            <button type="button" data-param="duration" data-value="60" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3.5 text-lg font-black text-center cursor-pointer">60 秒</button>
+            <button type="button" data-param="duration" data-value="90" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-2 py-3.5 text-lg font-black text-center cursor-pointer">90 秒</button>
           </div>
         </div>
         <div>
-          <h3 class="text-xl sm:text-2xl font-black text-[#1E3A5F] mb-3">4. 提示模式</h3>
-          <div class="grid grid-cols-2 gap-3">
-            <button type="button" data-param="hint" data-value="true" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-4 text-lg sm:text-xl font-black text-center cursor-pointer">開啟提示</button>
-            <button type="button" data-param="hint" data-value="false" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-4 text-lg sm:text-xl font-black text-center cursor-pointer">關閉提示</button>
+          <h3 class="text-lg sm:text-xl font-black text-[#1E3A5F] mb-2.5">4. 提示模式</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-param="hint" data-value="true" class="param-btn selected rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3.5 text-lg font-black text-center cursor-pointer">開啟提示</button>
+            <button type="button" data-param="hint" data-value="false" class="param-btn rounded-2xl border-2 border-[#1E3A5F]/20 bg-[#FAF8F5] px-3 py-3.5 text-lg font-black text-center cursor-pointer">關閉提示</button>
           </div>
         </div>
       </div>
 
-      <!-- 放大字體的即時狀態列 -->
-      <div
-        id="config-status-bar"
-        class="rounded-2xl bg-[#FAF8F5] border-2 border-[#1E3A5F]/20 px-5 py-4 text-lg sm:text-xl font-bold text-[#1E3A5F] text-center sm:text-left transition-colors"
-      >
-        <span class="inline-flex items-center gap-1.5 mr-1 text-[#059669] font-black">✓ 目前設定已即時生效：</span>
-        <span id="summary-text" class="text-[#EA580C] font-black">第二關（進階）｜中速 3.5 秒｜60 秒｜開啟提示</span>
+      <!-- 即時生效高亮狀態列 -->
+      <div id="config-status-bar" class="rounded-2xl bg-[#FAF8F5] border-2 border-[#059669]/35 px-4 py-3.5 text-center text-base sm:text-lg font-bold text-[#1E3A5F]">
+        目前設定已即時生效：<span id="config-summary-text" class="text-[#059669] font-black">第二關（進階）｜中速 3.5 秒｜60 秒｜開啟提示</span>
       </div>
 
-      <!-- 次要按鈕：▲ 回到開始畫面 -->
-      <div class="flex justify-center">
-        <button
-          id="btn-scroll-top"
-          type="button"
-          class="px-8 py-4 rounded-2xl bg-[#FAF8F5] hover:bg-slate-100 border-2 border-[#1E3A5F]/25 text-[#1E3A5F] font-black text-xl sm:text-2xl cursor-pointer active:scale-95 transition"
+      <!-- 僅保留「▲ 回到開始畫面」按鈕 -->
+      <div class="text-center">
+        <a
+          href="#screen-start"
+          class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#FAF8F5] hover:bg-slate-100 border-2 border-[#1E3A5F]/25 text-[#1E3A5F] font-black text-xl transition active:scale-95"
         >
           ▲ 回到開始畫面
-        </button>
+        </a>
       </div>
     </section>
 
     <!-- ==================== 遊戲進行畫面 #screen-game ==================== -->
     <section id="screen-game" class="hidden flex flex-col gap-3.5">
-      <!-- 遊戲頂部放大狀態列 -->
+      <!-- 頂部放大狀態列 -->
       <div class="bg-white rounded-2xl border-2 border-[#1E3A5F]/15 px-4 py-3 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
           <span id="time-badge" class="bg-[#EA580C] text-white font-black px-4 py-2 rounded-xl text-xl sm:text-2xl tabular-nums">
@@ -359,7 +352,7 @@
           <span class="bg-emerald-50 border-2 border-[#059669]/35 text-[#1E3A5F] font-black px-4 py-1.5 rounded-xl text-xl sm:text-2xl">
             得分：<strong id="game-score" class="text-[#059669]">0</strong>
           </span>
-          <!-- 連續答對 Combo 徽章（連續 2 次以上高亮顯示） -->
+          <!-- 連續答對（Combo）徽章 -->
           <span id="combo-badge" class="hidden bg-amber-400 border-2 border-amber-600 text-[#1E3A5F] font-black px-4 py-1.5 rounded-xl text-xl sm:text-2xl shadow-sm">
             🔥 連對 <strong id="combo-count">0</strong> 次
           </span>
@@ -373,27 +366,26 @@
         </button>
       </div>
 
-      <!-- 若開啟提示模式，顯示放大簡短的操作提示 -->
+      <!-- 提示橫幅 -->
       <div
         id="hint-banner"
         class="bg-emerald-50 border-2 border-[#059669]/35 text-[#1E3A5F] rounded-2xl px-4 py-2.5 text-center font-black text-xl sm:text-2xl"
       >
-        提示：請點擊籃球（滑鼠左鍵）
+        提示：看到籃球請按「滑鼠左鍵」，干擾球不用理它喔！
       </div>
 
-      <!-- 開放式大範圍隨機畫布 -->
+      <!-- 開放式隨機彈出畫布 -->
       <div class="relative bg-white rounded-3xl border-2 border-[#1E3A5F]/15 shadow-md overflow-hidden flex flex-col">
         <!-- 連續倒數進度條 -->
         <div class="w-full h-4 bg-slate-200">
           <div id="timer-bar" class="h-full bg-[#EA580C] transition-all duration-150 ease-linear" style="width: 100%;"></div>
         </div>
 
-        <!-- 隨機彈出與淡出消失舞台 -->
         <div
           id="playground"
           class="h-[460px] sm:h-[540px] relative overflow-hidden bg-[#FAF8F5] rounded-b-3xl"
         >
-          <!-- 醒目中央回饋層（24px~32px 大字隨機鼓勵、連對慶祝與溫和安慰） -->
+          <!-- 上方醒目回饋區（鼓勵／連對／溫和安慰） -->
           <div id="feedback-layer" class="pointer-events-none absolute top-4 left-0 right-0 flex justify-center px-4 z-30"></div>
           <!-- 球體上方浮動文字層 -->
           <div id="float-layer" class="pointer-events-none absolute inset-0 overflow-hidden z-20"></div>
@@ -411,7 +403,7 @@
         </p>
       </div>
 
-      <!-- 放大字體的四項統計卡片 -->
+      <!-- 超大字體四項統計卡片：得分/正確點擊、總出現目標、命中率、平均反應時間 -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-5 sm:p-6">
         <div>
           <div class="text-base sm:text-lg font-bold text-[#1E3A5F]/80">得分／正確點擊</div>
@@ -435,14 +427,14 @@
         </div>
       </div>
 
-      <!-- 最高連續答對加註徽章 -->
+      <!-- 最高連續答對徽章 -->
       <div class="inline-flex items-center justify-center gap-2 mx-auto px-6 py-3 rounded-2xl bg-amber-100 border-2 border-amber-400 text-[#1E3A5F] font-black text-xl sm:text-2xl">
         <span>🔥 最高連續答對：</span>
         <strong id="res-max-streak" class="text-[#EA580C] text-2xl sm:text-3xl">0</strong>
         <span>次</span>
       </div>
 
-      <!-- 按鈕區 -->
+      <!-- 再玩一次與回到首頁按鈕 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button
           id="btn-play-again"
@@ -463,8 +455,8 @@
 
   </main>
 
-  <!-- 響應式左下角固定參考來源卡片 -->
-  <aside class="mt-10 sm:mt-0 sm:fixed sm:bottom-3 sm:left-3 z-40 w-full sm:w-auto max-w-4xl mx-auto sm:mx-0" aria-label="參考來源">
+  <!-- 響應式參考來源卡片：電腦版固定左下角，手機版自然排在最下方 -->
+  <aside class="mt-8 sm:mt-0 sm:fixed sm:bottom-3 sm:left-3 z-40 w-full sm:w-auto max-w-3xl mx-auto sm:mx-0" aria-label="參考來源">
     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 px-4 py-2.5 rounded-2xl bg-white border-2 border-[#1E3A5F]/20 shadow-md text-sm sm:text-base leading-snug">
       <span class="font-bold text-[#1E3A5F]/75 shrink-0">參考來源：</span>
       <a
@@ -482,50 +474,99 @@
     document.addEventListener('DOMContentLoaded', () => {
       /**
        * ==========================================
-       * 1. 全域設定物件 gameConfig 與隨機語句陣列
+       * 1. 全域設定 gameConfig 與 ?locked=1 鎖定模式檢查
        * ==========================================
        */
+      const urlParams = new URLSearchParams(window.location.search);
+      const isLockedMode = urlParams.get('locked') === '1';
+
       const gameConfig = {
-        level: 2,        // 預設：第二關（進階）
-        stay: 3500,      // 預設：中速 3.5 秒
-        duration: 60,    // 預設：60 秒
-        hint: true       // 預設：開啟提示
+        level: 2,      // 預設：第二關（進階）
+        stay: 3500,    // 預設：中速 3.5 秒
+        duration: 60,  // 預設：60 秒
+        hint: true     // 預設：開啟提示
       };
 
-      // 答對隨機鼓勵語句
+      const startSection = document.getElementById('screen-start');
+      const settingsSection = document.getElementById('screen-settings');
+      const gameSection = document.getElementById('screen-game');
+      const resultSection = document.getElementById('screen-result');
+
+      // 若網址包含 ?locked=1，徹底隱藏/移除第二頁參數區塊，並鎖死預設參數
+      if (isLockedMode) {
+        if (settingsSection) {
+          settingsSection.style.display = 'none';
+          settingsSection.remove();
+        }
+      }
+
+      const levelLabels = {
+        1: '第一關（基礎）',
+        2: '第二關（進階）',
+        3: '第三關（挑戰）'
+      };
+      const stayLabels = {
+        5000: '慢速 5.0 秒',
+        3500: '中速 3.5 秒',
+        2500: '快速 2.5 秒'
+      };
+
+      function updateConfigSummary(flash = false) {
+        const summaryEl = document.getElementById('config-summary-text');
+        const barEl = document.getElementById('config-status-bar');
+        if (!summaryEl || !barEl) return;
+
+        const hintLabel = gameConfig.hint ? '開啟提示' : '關閉提示';
+        summaryEl.textContent = `${levelLabels[gameConfig.level]}｜${stayLabels[gameConfig.stay]}｜${gameConfig.duration} 秒｜${hintLabel}`;
+
+        if (flash) {
+          barEl.classList.remove('animate-flash-green');
+          void barEl.offsetWidth;
+          barEl.classList.add('animate-flash-green');
+        }
+      }
+
+      // 參數按鈕點擊即「即時生效」更新 gameConfig
+      document.querySelectorAll('.param-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isLockedMode || state.isPlaying) return;
+          const param = btn.dataset.param;
+          const val = btn.dataset.value;
+
+          if (param === 'level') gameConfig.level = Number(val);
+          if (param === 'stay') gameConfig.stay = Number(val);
+          if (param === 'duration') gameConfig.duration = Number(val);
+          if (param === 'hint') gameConfig.hint = (val === 'true');
+
+          document.querySelectorAll(`.param-btn[data-param="${param}"]`).forEach(b => {
+            b.classList.toggle('selected', b.dataset.value === val);
+          });
+          updateConfigSummary(true);
+        });
+      });
+
+      // 隨機鼓勵、連對稱讚與溫和安慰語句
       const correctPhrases = [
         '太棒了！眼明手快！',
         '好球！反應真好！',
-        '真厲害，抓到了！',
+        '真厲害，繼續保持！',
+        '漂亮！抓得好準！',
         '表現一百分！',
-        '看得真準！',
-        '讚喔！繼續保持！'
+        '讚喔！看得真準！'
       ];
 
-      // 連續答對（streak >= 2）隨機稱讚語句
       const streakPhrases = [
-        '手感發燙！',
-        '無人能擋！',
-        '太強了吧！',
-        '專注力滿分！',
-        '太神啦！',
-        '一氣呵成！'
+        '連對 {n} 球！手感發燙！',
+        '太強了！連續答對 {n} 次！',
+        '好厲害！連續 {n} 次都答對！',
+        '專注力滿分！連對 {n} 次！'
       ];
 
-      // 答錯（按錯左右鍵）溫和安慰語句
-      const wrongKeyPhrases = [
+      const comfortPhrases = [
         '沒關係，放輕鬆再試一次！',
         '別急，慢慢找就可以！',
-        '加油，下一球一定行！',
-        '差一點點，深呼吸繼續！'
-      ];
-
-      // 點到干擾球的特別提示安慰語句
-      const distractorPhrases = [
-        '不用緊張，這顆不用點喔！',
-        '沒關係，這顆是干擾球，放輕鬆！',
-        '別急，找籃球或足球就好喔！',
-        '差一點點，這顆不用理它！'
+        '加油，再專心看看下一顆！',
+        '沒事的，這顆不用點喔～'
       ];
 
       function pickRandom(arr) {
@@ -549,30 +590,6 @@
 
       let nextBallId = 1;
 
-      const levelLabels = {
-        1: '第一關（基礎）',
-        2: '第二關（進階）',
-        3: '第三關（挑戰）'
-      };
-      const stayLabels = {
-        5000: '慢速 5.0 秒',
-        3500: '中速 3.5 秒',
-        2500: '快速 2.5 秒'
-      };
-
-      const configStatusBar = document.getElementById('config-status-bar');
-      const summaryTextEl = document.getElementById('summary-text');
-
-      function updateConfigStatus(flash = false) {
-        const hintLabel = gameConfig.hint ? '開啟提示' : '關閉提示';
-        summaryTextEl.textContent = `${levelLabels[gameConfig.level]}｜${stayLabels[gameConfig.stay]}｜${gameConfig.duration} 秒｜${hintLabel}`;
-        if (flash && configStatusBar) {
-          configStatusBar.classList.remove('animate-status-flash');
-          void configStatusBar.offsetWidth;
-          configStatusBar.classList.add('animate-status-flash');
-        }
-      }
-
       /**
        * ==========================================
        * 2. Web Audio API 柔和音效合成
@@ -592,13 +609,11 @@
         return audioCtx;
       }
 
-      // 答對清脆上升音
-      function playHitChord(streakCount) {
+      function playHitSound(streakCount) {
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
           const now = ctx.currentTime;
-          // 若連續答對，播放更愉悅高昂的四音和弦
           const freqs = streakCount >= 2
             ? [523.25, 659.25, 783.99, 1046.5]
             : [523.25, 659.25, 783.99];
@@ -606,20 +621,19 @@
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now + idx * 0.04);
-            gain.gain.setValueAtTime(0.001, now + idx * 0.04);
-            gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.04 + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.04 + 0.36);
+            osc.frequency.setValueAtTime(f, now + idx * 0.045);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+            gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.045 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.34);
             osc.connect(gain);
             gain.connect(ctx.destination);
-            osc.start(now + idx * 0.04);
-            osc.stop(now + idx * 0.04 + 0.38);
+            osc.start(now + idx * 0.045);
+            osc.stop(now + idx * 0.045 + 0.36);
           });
         } catch (e) {}
       }
 
-      // 答錯輕柔低音提醒
-      function playGentleNeutral() {
+      function playGentleWrongSound() {
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
@@ -628,46 +642,46 @@
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(293.66, now);
-          osc.frequency.linearRampToValueAtTime(246.94, now + 0.16);
+          osc.frequency.linearRampToValueAtTime(261.63, now + 0.14);
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.08, now + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now);
-          osc.stop(now + 0.26);
+          osc.stop(now + 0.24);
         } catch (e) {}
       }
 
-      // 倒數結束柔和和弦
-      function playFinishChord() {
+      function playFinishSound() {
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
           const now = ctx.currentTime;
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          const freqs = [523.25, 659.25, 783.99, 1046.5];
+          freqs.forEach((f, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(f, now + idx * 0.1);
             gain.gain.setValueAtTime(0.001, now + idx * 0.1);
             gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.1 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.58);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.55);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now + idx * 0.1);
-            osc.stop(now + idx * 0.1 + 0.6);
+            osc.stop(now + idx * 0.1 + 0.58);
           });
         } catch (e) {}
       }
 
       /**
        * ==========================================
-       * 3. 大尺寸高對比 SVG 球類圖示（籃球、足球、排球、棒球）
+       * 3. 高對比 SVG 球體圖示（籃球、足球、排球、棒球、網球）
        * ==========================================
        */
       function getBallSVG(type) {
-        const cls = 'w-full h-full drop-shadow-md';
+        const cls = 'w-full h-full drop-shadow-md pointer-events-none';
         switch (type) {
           case 'basketball':
             return `
@@ -695,10 +709,10 @@
             return `
               <svg class="${cls}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="排球">
                 <circle cx="60" cy="60" r="54" fill="#FEF08A" stroke="#1E293B" stroke-width="5"/>
-                <path d="M60 6 C40 35, 40 85, 60 114" fill="none" stroke="#2563EB" stroke-width="5"/>
-                <path d="M12 42 C42 28, 78 28, 108 42" fill="none" stroke="#1E293B" stroke-width="4"/>
-                <path d="M12 78 C42 92, 78 92, 108 78" fill="none" stroke="#2563EB" stroke-width="5"/>
-                <circle cx="42" cy="30" r="7" fill="#FFFFFF" opacity="0.35"/>
+                <path d="M60 60 C72 34, 92 24, 108 32" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+                <path d="M60 60 C42 40, 22 36, 10 48" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+                <path d="M60 60 C60 85, 50 102, 42 112" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+                <path d="M18 82 C44 68, 76 72, 104 90" fill="none" stroke="#1E293B" stroke-width="4"/>
               </svg>`;
           case 'baseball':
             return `
@@ -706,6 +720,14 @@
                 <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
                 <path d="M26 16 C48 45, 48 75, 26 104" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-dasharray="8 6"/>
                 <path d="M94 16 C72 45, 72 75, 94 104" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-dasharray="8 6"/>
+              </svg>`;
+          case 'tennis':
+            return `
+              <svg class="${cls}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="網球">
+                <circle cx="60" cy="60" r="54" fill="#A3E635" stroke="#365314" stroke-width="5"/>
+                <path d="M22 22 C52 48, 52 72, 22 98" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+                <path d="M98 22 C68 48, 68 72, 98 98" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+                <circle cx="40" cy="32" r="8" fill="#FFFFFF" opacity="0.28"/>
               </svg>`;
           default:
             return '';
@@ -717,11 +739,6 @@
        * 4. DOM 參照與畫面切換
        * ==========================================
        */
-      const startSection = document.getElementById('screen-start');
-      const settingsSection = document.getElementById('screen-settings');
-      const gameSection = document.getElementById('screen-game');
-      const resultSection = document.getElementById('screen-result');
-
       const playground = document.getElementById('playground');
       const feedbackLayer = document.getElementById('feedback-layer');
       const floatLayer = document.getElementById('float-layer');
@@ -735,45 +752,28 @@
       function showMode(mode) {
         if (mode === 'home') {
           startSection.classList.remove('hidden');
-          settingsSection.classList.remove('hidden');
+          if (!isLockedMode && settingsSection) {
+            settingsSection.classList.remove('hidden');
+          }
           gameSection.classList.add('hidden');
           resultSection.classList.add('hidden');
         } else if (mode === 'game') {
           startSection.classList.add('hidden');
-          settingsSection.classList.add('hidden');
+          if (!isLockedMode && settingsSection) {
+            settingsSection.classList.add('hidden');
+          }
           gameSection.classList.remove('hidden');
           resultSection.classList.add('hidden');
         } else if (mode === 'result') {
           startSection.classList.add('hidden');
-          settingsSection.classList.add('hidden');
+          if (!isLockedMode && settingsSection) {
+            settingsSection.classList.add('hidden');
+          }
           gameSection.classList.add('hidden');
           resultSection.classList.remove('hidden');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-
-      // 參數按鈕：點選後立即套用並顯示高亮回饋
-      document.querySelectorAll('.param-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const param = btn.dataset.param;
-          const val = btn.dataset.value;
-
-          if (param === 'level') gameConfig.level = Number(val);
-          if (param === 'stay') gameConfig.stay = Number(val);
-          if (param === 'duration') gameConfig.duration = Number(val);
-          if (param === 'hint') gameConfig.hint = (val === 'true');
-
-          document.querySelectorAll(`.param-btn[data-param="${param}"]`).forEach(b => {
-            b.classList.toggle('selected', b.dataset.value === val);
-          });
-          updateConfigStatus(true);
-        });
-      });
-
-      // 回到開始畫面按鈕（平滑捲動）
-      document.getElementById('btn-scroll-top').addEventListener('click', () => {
-        startSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
 
       // 音效開關
       const soundBtn = document.getElementById('btn-sound-toggle');
@@ -787,7 +787,7 @@
 
       /**
        * ==========================================
-       * 5. 回饋訊息（頂部醒目大字橫幅 + 球體上方浮動文字 + Combo 更新）
+       * 5. 正向回饋 UI（鼓勵／連對 Combo／安慰）
        * ==========================================
        */
       function updateComboUI() {
@@ -811,7 +811,7 @@
         } else if (styleType === 'streak') {
           colorClasses = 'bg-gradient-to-r from-[#EA580C] to-amber-500 text-white border-amber-200';
         }
-        badge.className = `animate-feedback px-6 py-3 rounded-2xl text-2xl sm:text-3xl font-black shadow-xl border-3 text-center max-w-full ${colorClasses}`;
+        badge.className = `animate-feedback px-6 py-3 rounded-2xl text-2xl sm:text-3xl font-black shadow-xl border-2 text-center max-w-full ${colorClasses}`;
         badge.textContent = text;
         feedbackLayer.appendChild(badge);
       }
@@ -822,7 +822,7 @@
           isPositive ? 'text-[#059669]' : 'text-[#EA580C]'
         }`;
         el.style.left = `${cx}px`;
-        el.style.top = `${Math.max(12, topY)}px`;
+        el.style.top = `${Math.max(16, topY)}px`;
         el.textContent = text;
         floatLayer.appendChild(el);
         setTimeout(() => el.remove(), 1100);
@@ -835,24 +835,25 @@
        */
       function pickBallType() {
         const r = Math.random();
+        const distractors = ['volleyball', 'baseball', 'tennis'];
         if (gameConfig.level === 1) {
           if (r < 0.58) return { type: 'basketball', isTarget: true };
-          return { type: Math.random() < 0.5 ? 'volleyball' : 'baseball', isTarget: false };
+          return { type: pickRandom(distractors), isTarget: false };
         } else if (gameConfig.level === 2) {
           if (r < 0.44) return { type: 'basketball', isTarget: true };
-          const dist = ['volleyball', 'baseball', 'soccer'];
-          return { type: dist[Math.floor(Math.random() * dist.length)], isTarget: false };
+          const dist = ['volleyball', 'baseball', 'tennis', 'soccer'];
+          return { type: pickRandom(dist), isTarget: false };
         } else {
           if (r < 0.34) return { type: 'basketball', isTarget: true };
           if (r < 0.66) return { type: 'soccer', isTarget: true };
-          return { type: Math.random() < 0.5 ? 'volleyball' : 'baseball', isTarget: false };
+          return { type: pickRandom(distractors), isTarget: false };
         }
       }
 
       function findNonOverlappingPosition(containerW, containerH, ballSize) {
         const padding = 18;
-        const topSafePad = 68;
-        const bottomBadgePad = 36;
+        const topSafePad = 82;
+        const bottomBadgePad = 24;
         const maxX = Math.max(padding, containerW - ballSize - padding);
         const maxY = Math.max(topSafePad, containerH - ballSize - padding - bottomBadgePad);
         const minDistance = ballSize + 20;
@@ -908,10 +909,10 @@
 
         btn.innerHTML = getBallSVG(type);
 
-        // 若開啟提示模式，目標球下方以大字顯示「左鍵」或「右鍵」
+        // 開啟提示模式時，球體上方顯示大字體提示（「左鍵」或「右鍵」）
         if (gameConfig.hint && isTarget) {
           const keyBadge = document.createElement('span');
-          keyBadge.className = `pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-sm sm:text-base font-black text-white shadow-md border-2 border-white whitespace-nowrap ${
+          keyBadge.className = `pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-sm sm:text-base font-black text-white shadow-md border-2 border-white whitespace-nowrap ${
             type === 'soccer' ? 'bg-[#059669]' : 'bg-[#EA580C]'
           }`;
           keyBadge.textContent = type === 'soccer' ? '右鍵' : '左鍵';
@@ -959,11 +960,11 @@
 
           scoreEl.textContent = String(state.hits);
           updateComboUI();
-          playHitChord(state.streak);
+          playHitSound(state.streak);
 
           if (state.streak >= 2) {
-            const streakPraise = pickRandom(streakPhrases);
-            showBannerFeedback(`🔥 連續答對 ${state.streak} 次！${streakPraise}`, 'streak');
+            const streakMsg = pickRandom(streakPhrases).replace('{n}', String(state.streak));
+            showBannerFeedback(`🔥 ${streakMsg}`, 'streak');
             showBallFloatText(pos.cx, pos.y, `+1 連對${state.streak}！`, true);
           } else {
             const praise = pickRandom(correctPhrases);
@@ -981,37 +982,42 @@
           ballRecord.timers.push(setTimeout(cleanupBall, 380));
         };
 
-        const handleGentleComfort = (msg) => {
+        const handleGentleComfort = (customMsg) => {
           state.wrongCount++;
           state.streak = 0; // 中斷連對
           updateComboUI();
-          playGentleNeutral();
+          playGentleWrongSound();
 
           btn.classList.remove('animate-ball-wobble');
           void btn.offsetWidth;
           btn.classList.add('animate-ball-wobble');
 
+          playground.classList.remove('animate-canvas-shake');
+          void playground.offsetWidth;
+          playground.classList.add('animate-canvas-shake');
+
+          const msg = customMsg || pickRandom(comfortPhrases);
           showBannerFeedback(`😊 ${msg}`, 'comfort');
           showBallFloatText(pos.cx, pos.y, '沒關係喔！', false);
         };
 
-        // 滑鼠左鍵點擊判定
+        // 滑鼠左鍵判定
         btn.addEventListener('click', (e) => {
           if (!state.isPlaying || btn.dataset.done === 'true') return;
           if (e.button !== 0) return;
 
           if (isTarget) {
             if (type === 'soccer') {
-              handleGentleComfort('足球要請按「滑鼠右鍵」喔！' + pickRandom(wrongKeyPhrases));
+              handleGentleComfort('足球請按「滑鼠右鍵」喔！' + pickRandom(comfortPhrases));
             } else {
               handleTargetHit();
             }
           } else {
-            handleGentleComfort(pickRandom(distractorPhrases));
+            handleGentleComfort();
           }
         });
 
-        // 滑鼠右鍵點擊判定（阻擋預設右鍵選單）
+        // 滑鼠右鍵判定（阻擋預設右鍵選單）
         btn.addEventListener('contextmenu', (e) => {
           e.preventDefault();
           if (!state.isPlaying || btn.dataset.done === 'true') return;
@@ -1020,22 +1026,22 @@
             if (type === 'soccer') {
               handleTargetHit();
             } else {
-              handleGentleComfort('籃球要請按「滑鼠左鍵」喔！' + pickRandom(wrongKeyPhrases));
+              handleGentleComfort('籃球請按「滑鼠左鍵」喔！' + pickRandom(comfortPhrases));
             }
           } else {
-            handleGentleComfort(pickRandom(distractorPhrases));
+            handleGentleComfort();
           }
         });
 
         playground.appendChild(btn);
       }
 
-      // 阻擋遊戲畫布預設右鍵選單
+      // 阻擋畫布預設右鍵選單
       playground.addEventListener('contextmenu', (e) => e.preventDefault());
 
       /**
        * ==========================================
-       * 7. 遊戲主流程控制（連續倒數 + 結算）
+       * 7. 遊戲主流程（連續倒數 + 結算）
        * ==========================================
        */
       function clearAllTimers() {
@@ -1077,7 +1083,7 @@
           hintBannerEl.classList.remove('hidden');
           hintBannerEl.textContent = gameConfig.level === 3
             ? '提示：籃球按滑鼠「左鍵」、足球按滑鼠「右鍵」'
-            : '提示：請點擊「籃球」（滑鼠左鍵）';
+            : '提示：看到籃球請按「滑鼠左鍵」，干擾球不用理它喔！';
         } else {
           hintBannerEl.classList.add('hidden');
         }
@@ -1108,7 +1114,7 @@
       function finishGame() {
         state.isPlaying = false;
         clearAllTimers();
-        playFinishChord();
+        playFinishSound();
 
         const totalTargetsSeen = state.hits + state.misses;
         const accuracy = totalTargetsSeen > 0
@@ -1154,8 +1160,7 @@
       document.getElementById('btn-play-again').addEventListener('click', startGame);
       document.getElementById('btn-back-home').addEventListener('click', () => showMode('home'));
 
-      // 初始化狀態列
-      updateConfigStatus(false);
+      updateConfigSummary(false);
     });
   </script>
 </body>
