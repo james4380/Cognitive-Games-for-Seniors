@@ -139,8 +139,8 @@
       </button>
     </section>
 
-    <!-- ==================== 第二頁 #screen-settings：即時生效參數面板（?locked=1 會自動移除） ==================== -->
-    <section id="screen-settings" class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-8 flex flex-col gap-6">
+    <!-- ==================== 第二頁 #screen-settings：已預設隱藏，只顯示第一頁 ==================== -->
+    <section id="screen-settings" class="hidden bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-8 flex flex-col gap-6">
       <div>
         <h2 class="text-2xl sm:text-3xl font-black text-[#1E3A5F]">⚙️ 參數設定（點選後即時生效）</h2>
         <p id="settings-status" class="text-lg sm:text-xl font-bold text-[#C2410C] mt-1">
@@ -321,7 +321,8 @@
       };
 
       const settingsSection = document.getElementById("screen-settings");
-      if (isLocked && settingsSection) {
+      // 直接移除第二頁參數面板，確保放上 GitHub 主網址時只顯示第一頁
+      if (settingsSection) {
         settingsSection.remove();
       }
 
