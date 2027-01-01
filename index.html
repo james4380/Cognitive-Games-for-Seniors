@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>有球必應｜過馬路與辨識交通號誌（長輩健腦注意力挑戰）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入清晰繁體中文字體 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #FAF6F0;
+      --ink-navy: #1E3A5F;
+      --cta-orange: #EA580C;
+      --cta-orange-dark: #C2410C;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-warm);
+      color: var(--ink-navy);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* 3D 暖橘色主按鈕觸感 */
+    .btn-3d {
+      box-shadow: 0 6px 0 var(--cta-orange-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--cta-orange-dark);
+    }
+
+    /* 圖示隨機彈出與縮小淡出動畫 */
+    @keyframes popIn {
+      0% { transform: scale(0.45); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeOutShrink {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.7); opacity: 0; }
+    }
+    /* 誤按時畫布輕微水平晃動 */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    /* 浮動鼓勵文字上飄淡出 */
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0); opacity: 1; }
+      100% { transform: translate(-50%, -48px); opacity: 0; }
+    }
+    /* Combo 徽章彈跳 */
+    @keyframes comboBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .token-enter { animation: popIn 0.24s ease-out forwards; }
+    .token-exit { animation: fadeOutShrink 0.25s ease-in forwards; }
+    .canvas-shake { animation: gentleShake 0.28s ease-in-out; }
+    .float-feedback { animation: floatUp 0.9s ease-out forwards; }
+    .combo-bump { animation: comboBump 0.3s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. 唯一頂部列 <header> -->
+  <header class="w-full bg-white/95 border-b-2 border-[#1E3A5F]/15 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-3xl shrink-0" aria-hidden="true">🚦</span>
+        <span class="text-xl sm:text-3xl font-black tracking-tight text-[#1E3A5F] truncate">
+          有球必應・過馬路挑戰
+        </span>
+      </div>
+      <button
+        id="btn-sound"
+        type="button"
+        aria-label="切換音效"
+        class="shrink-0 px-4 py-2 rounded-2xl border-2 border-[#1E3A5F]/25 bg-[#FAF6F0] text-lg sm:text-xl font-bold text-[#1E3A5F] hover:bg-[#1E3A5F]/10 active:scale-95 transition cursor-pointer"
+      >
+        🔊 音效開
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容區（自然流式排版） -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 pb-20 sm:pb-24 flex flex-col gap-10">
+
+    <!-- ==================== 第一頁 #screen-start：極簡高對比首頁 ==================== -->
+    <section id="screen-start" class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-10 flex flex-col gap-6">
+      <!-- 2. 生活任務與認知能力標示 -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="px-4 py-1.5 rounded-full bg-orange-100 text-[#C2410C] font-black text-base sm:text-lg">
+          生活任務：行｜過馬路與辨識交通號誌
+        </span>
+        <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#1E3A5F] font-bold text-base sm:text-lg">
+          主要：注意力｜次要：執行能力、邏輯推理
+        </span>
+      </div>
+
+      <div class="text-center">
+        <h1 class="text-4xl sm:text-6xl font-black text-[#1E3A5F] tracking-tight">有球必應</h1>
+        <p class="text-xl sm:text-2xl font-bold text-[#1E3A5F]/85 mt-2">
+          過馬路與辨識交通號誌（長輩健腦注意力挑戰）
+        </p>
+      </div>
+
+      <!-- 三句簡單規則 -->
+      <div class="bg-[#FAF8F5] border-2 border-[#1E3A5F]/15 rounded-2xl p-5 sm:p-6">
+        <ol class="list-decimal list-inside space-y-3 text-xl sm:text-2xl font-bold text-[#1E3A5F] leading-relaxed">
+          <li>倒數 60 秒內，號誌與路況圖示會隨機出現並自動消失。</li>
+          <li><strong>行人綠燈</strong>請按「滑鼠左鍵」；第三關遇到<strong>馬路三寶（壓車／危險飆車騎士）</strong>請按「滑鼠右鍵」警示避開。</li>
+          <li><strong>紅燈與施工路障</strong>不要按，放輕鬆慢慢看，時間到看今日成果！</li>
+        </ol>
+      </div>
+
+      <!-- 大型暖橘色 3D 按鈕「開始遊戲 ▶」 -->
+      <button
+        id="btn-start"
+        type="button"
+        class="btn-3d w-full rounded-3xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-black text-2xl sm:text-4xl py-5 sm:py-6 cursor-pointer"
+      >
+        開始遊戲 ▶
+      </button>
+    </section>
+
+    <!-- ==================== 遊戲進行畫面 #screen-game ==================== -->
+    <section id="screen-game" class="hidden flex-col gap-4">
+      <div class="bg-white rounded-3xl border-2 border-[#1E3A5F]/15 px-5 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div class="text-2xl sm:text-3xl font-black text-[#1E3A5F] tabular-nums">
+            ⏱️ <span id="hud-time">60</span> 秒
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-[#EA580C] tabular-nums">
+            ⭐ <span id="hud-score">0</span> 分
+          </div>
+          <!-- 連續答對（Combo）徽章 -->
+          <div id="hud-combo" class="hidden px-4 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xl font-black">
+            🔥 連對 0 次
+          </div>
+        </div>
+        <button
+          id="btn-stop"
+          type="button"
+          class="px-4 py-2 rounded-2xl border-2 border-[#1E3A5F]/25 text-lg font-black text-[#1E3A5F] hover:bg-slate-100 active:scale-95 transition cursor-pointer"
+        >
+          結束練習
+        </button>
+      </div>
+
+      <!-- 鼓勵／安慰回饋橫幅 -->
+      <div
+        id="feedback-banner"
+        class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 px-5 py-3 text-center text-xl sm:text-2xl font-black text-emerald-900"
+      >
+        準備好了！看到行人綠燈就按左鍵吧。
+      </div>
+
+      <!-- 隨機彈出畫布（已阻擋右鍵預設選單） -->
+      <div
+        id="playfield"
+        class="relative w-full h-[460px] sm:h-[520px] rounded-3xl bg-[#EEF3F7] border-4 border-[#1E3A5F]/20 overflow-hidden shadow-inner"
+      ></div>
+    </section>
+
+    <!-- ==================== 結算畫面 #screen-result ==================== -->
+    <section id="screen-result" class="hidden bg-white rounded-3xl border-2 border-[#1E3A5F]/15 p-6 sm:p-10 text-center flex flex-col gap-6 shadow-md">
+      <div class="text-6xl" aria-hidden="true">🎉</div>
+      <h2 class="text-3xl sm:text-5xl font-black text-[#1E3A5F]">今天的過馬路練習完成！</h2>
+
+      <!-- 四項結算統計 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-[#FAF8F5] p-4 border-2 border-[#1E3A5F]/15">
+          <div class="text-lg font-bold text-[#1E3A5F]/75">得分／正確</div>
+          <div id="res-score" class="text-3xl sm:text-4xl font-black text-[#EA580C] mt-1">0 分</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAF8F5] p-4 border-2 border-[#1E3A5F]/15">
+          <div class="text-lg font-bold text-[#1E3A5F]/75">總出現目標</div>
+          <div id="res-total" class="text-3xl sm:text-4xl font-black text-[#1E3A5F] mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAF8F5] p-4 border-2 border-[#1E3A5F]/15">
+          <div class="text-lg font-bold text-[#1E3A5F]/75">命中率</div>
+          <div id="res-accuracy" class="text-3xl sm:text-4xl font-black text-emerald-700 mt-1">0%</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAF8F5] p-4 border-2 border-[#1E3A5F]/15">
+          <div class="text-lg font-bold text-[#1E3A5F]/75">平均反應</div>
+          <div id="res-reaction" class="text-3xl sm:text-4xl font-black text-[#1E3A5F] mt-1">-</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button
+          id="btn-replay"
+          type="button"
+          class="btn-3d px-8 py-4 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-2xl font-black cursor-pointer"
+        >
+          再玩一次 ▶
+        </button>
+        <button
+          id="btn-home"
+          type="button"
+          class="px-8 py-4 rounded-2xl border-2 border-[#1E3A5F]/25 bg-[#FAF8F5] hover:bg-slate-100 text-[#1E3A5F] text-2xl font-black cursor-pointer"
+        >
+          回到首頁
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 響應式參考來源卡片：電腦版固定左下角，手機版自然排在最下方 -->
+  <aside class="mt-8 sm:mt-0 sm:fixed sm:bottom-3 sm:left-3 z-40 w-full sm:w-auto max-w-3xl mx-auto sm:mx-0" aria-label="參考來源">
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 px-4 py-2.5 rounded-2xl bg-white border-2 border-[#1E3A5F]/20 shadow-md text-sm sm:text-base leading-snug">
+      <span class="font-bold text-[#1E3A5F]/75 shrink-0">參考來源：</span>
+      <a
+        href="https://www.facebook.com/mpotkevin/videos/%E5%81%A5%E8%85%A6%E6%B4%BB%E5%8B%95%E5%AD%A9%E7%AB%A5%E9%95%B7%E8%BC%A9%E9%83%BD%E9%81%A9%E5%90%88%E7%9A%84%E8%AA%8D%E7%9F%A5%E9%81%8A%E6%88%B2-1%E6%9C%89%E7%90%83%E5%BF%85%E6%87%89/687623459121289/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-black text-[#1E3A5F] hover:text-[#EA580C] underline decoration-2 underline-offset-2 transition"
+      >
+        魔術治療師的教學百寶箱｜有球必應
+      </a>
+    </div>
+  </aside>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 雙模式檢查：網址含 ?locked=1 時自動移除第二頁參數面板
+      const urlParams = new URLSearchParams(window.location.search);
+      const isLocked = urlParams.get("locked") === "1";
+
+      const config = {
+        level: 2,       // 預設第二關（進階）
+        duration: 3500, // 預設中速 3.5 秒
+        totalTime: 60,  // 預設 60 秒
+        hints: true,    // 預設開啟提示
+        sound: true
+      };
+
+      const settingsSection = document.getElementById("screen-settings");
+      // 直接移除第二頁參數面板，確保放上 GitHub 主網址時只顯示第一頁
+      if (settingsSection) {
+        settingsSection.remove();
+      }
+
+      // 高辨識度「轉彎壓車騎士（馬路三寶）」SVG 圖示
+      const SANBAO_SVG = `
+        <svg viewBox="0 0 112 76" class="w-20 h-14 drop-shadow-sm" role="img" aria-label="馬路三寶轉彎壓車騎士">
+          <!-- 外框卡片與彎道柏油底色 -->
+          <rect x="2" y="2" width="108" height="72" rx="14" fill="#334155" stroke="#EA580C" stroke-width="3.5"/>
+          <!-- 彎道雙黃線 -->
+          <path d="M4 68 Q48 52 108 42" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+          <path d="M8 73 Q52 57 109 48" fill="none" stroke="#EAB308" stroke-width="3" stroke-linecap="round"/>
+          <!-- 速度線 -->
+          <path d="M18 44 L30 40 M14 53 L28 49" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <!-- 壓車機車與騎士整體（大幅向左傾斜轉彎） -->
+          <g transform="translate(58,42) rotate(-26)">
+            <!-- 後輪與前輪 -->
+            <ellipse cx="16" cy="14" rx="10" ry="6" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+            <ellipse cx="-20" cy="14" rx="9" ry="5.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+            <!-- 排氣管 -->
+            <path d="M2 10 L18 6 L19 10 L3 14 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="1"/>
+            <!-- 機車藍色車身與車尾燈 -->
+            <path d="M-22 10 L-10 -2 L14 -4 L24 4 L12 10 Z" fill="#2563EB" stroke="#0F172A" stroke-width="2"/>
+            <rect x="16" y="-2" width="6" height="4" rx="1.5" fill="#EF4444"/>
+            <!-- 騎士下半身與磨地膝蓋 -->
+            <path d="M-2 2 L10 10 L2 18 L-6 12 Z" fill="#1E293B"/>
+            <circle cx="3" cy="18" r="3" fill="#FDE047"/>
+            <!-- 騎士橘色防摔外套軀幹 -->
+            <path d="M-16 -2 Q-4 -14 12 -6 L8 4 L-12 6 Z" fill="#EA580C" stroke="#7C2D12" stroke-width="1.8"/>
+            <!-- 全罩式安全帽與深色鏡片 -->
+            <circle cx="-16" cy="-12" r="8.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <path d="M-23 -13 Q-17 -16 -12 -11 L-15 -7 Q-20 -7 -23 -13 Z" fill="#0F172A"/>
+          </g>
+          <!-- 右上角高對比紅色警告三角 -->
+          <polygon points="94,9 105,29 83,29" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="94" y="26" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">!</text>
+        </svg>
+      `;
+
+      const ITEMS = [
+        { id: "green", icon: "🚶‍♂️🟢", label: "行人綠燈" },
+        { id: "sanbao", icon: SANBAO_SVG, label: "三寶右鍵" },
+        { id: "red", icon: "🛑🔴", label: "紅燈別點" },
+        { id: "cone", icon: "🚧", label: "施工路障" }
+      ];
+
+      // 隨機鼓勵語與溫和安慰語
+      const PRAISE_LIST = [
+        "太棒了！號誌看得很清楚！",
+        "好反應！過馬路安全滿分！",
+        "眼明手快！繼續保持！",
+        "做得好！專注力超讚！"
+      ];
+
+      const COMFORT_LIST = [
+        "沒關係，紅燈與路障不用理它，放輕鬆！",
+        "不扣分喔，慢慢看清楚再按！",
+        "差一點點，下一題再來！"
+      ];
+
+      const startScreen = document.getElementById("screen-start");
+      const gameScreen = document.getElementById("screen-game");
+      const resultScreen = document.getElementById("screen-result");
+      const playfield = document.getElementById("playfield");
+      const feedbackBanner = document.getElementById("feedback-banner");
+      const hudTime = document.getElementById("hud-time");
+      const hudScore = document.getElementById("hud-score");
+      const hudCombo = document.getElementById("hud-combo");
+
+      let audioCtx = null;
+      let timerId = null;
+      let spawnId = null;
+      let bgmTimerId = null;
+      let bgmStep = 0;
+      let remaining = config.totalTime;
+      let score = 0;
+      let combo = 0;
+      let totalTargets = 0;
+      let hits = 0;
+      let reactionTimes = [];
+      let isPlaying = false;
+
+      function playTone(freq, duration = 0.14) {
+        if (!config.sound) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      // 輕快活潑但不吵雜的吉卜力風背景音樂（F 大調輕巧分解和弦與跳躍五聲音階）
+      const GHIBLI_BARS = [
+        { chord: [174.61, 220.00, 261.63], melody: [523.25, 587.33, 659.25, 783.99] },
+        { chord: [164.81, 261.63, 329.63], melody: [659.25, 587.33, 523.25, 440.00] },
+        { chord: [146.83, 220.00, 261.63], melody: [440.00, 523.25, 587.33, 659.25] },
+        { chord: [174.61, 233.08, 293.66], melody: [783.99, 659.25, 587.33, 523.25] }
+      ];
+
+      function playSoftPianoNote(freq, startOffset = 0, duration = 0.7, volume = 0.014) {
+        if (!config.sound || !isPlaying) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime + startOffset;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        } catch (_) {}
+      }
+
+      function startBgm() {
+        stopBgm();
+        if (!config.sound || !isPlaying) return;
+        const playNextBar = () => {
+          if (!config.sound || !isPlaying) return;
+          const bar = GHIBLI_BARS[bgmStep % GHIBLI_BARS.length];
+          bgmStep += 1;
+
+          // 輕快柔和的分解和弦伴奏
+          playSoftPianoNote(bar.chord[0], 0.0, 0.85, 0.01);
+          playSoftPianoNote(bar.chord[1], 0.45, 0.7, 0.008);
+          playSoftPianoNote(bar.chord[2], 0.9, 0.8, 0.009);
+          playSoftPianoNote(bar.chord[1], 1.35, 0.65, 0.008);
+
+          // 輕巧跳躍的五聲音階主旋律
+          playSoftPianoNote(bar.melody[0], 0.0, 0.45, 0.014);
+          playSoftPianoNote(bar.melody[1], 0.45, 0.45, 0.012);
+          playSoftPianoNote(bar.melody[2], 0.9, 0.45, 0.014);
+          playSoftPianoNote(bar.melody[3], 1.35, 0.55, 0.012);
+        };
+        playNextBar();
+        bgmTimerId = setInterval(playNextBar, 1800);
+      }
+
+      function stopBgm() {
+        if (bgmTimerId) {
+          clearInterval(bgmTimerId);
+          bgmTimerId = null;
+        }
+      }
+
+      // 同步參數按鈕樣式與即時狀態文字
+      function syncParamButtons() {
+        document.querySelectorAll(".param-btn").forEach((btn) => {
+          const group = btn.parentElement.dataset.group;
+          const val = btn.dataset.value;
+          const active = String(config[group]) === val;
+          btn.className = active
+            ? "param-btn p-4 rounded-2xl border-2 border-[#1E3A5F] bg-[#1E3A5F] text-white font-bold cursor-pointer"
+            : "param-btn p-4 rounded-2xl border-2 border-[#1E3A5F]/20 bg-white text-[#1E3A5F] font-bold cursor-pointer hover:bg-slate-50";
+        });
+        const statusEl = document.getElementById("settings-status");
+        if (statusEl) {
+          const levelName = { 1: "第一關（基礎）", 2: "第二關（進階）", 3: "第三關（挑戰）" }[config.level];
+          statusEl.textContent = `目前設定已即時生效：${levelName}・${(config.duration / 1000).toFixed(1)} 秒・${config.totalTime} 秒・${config.hints ? "開啟提示" : "關閉提示"}`;
+        }
+      }
+
+      document.querySelectorAll(".param-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const group = btn.parentElement.dataset.group;
+          const val = btn.dataset.value;
+          if (group === "level" || group === "totalTime") config[group] = Number(val);
+          else if (group === "duration") config.duration = Number(val);
+          else if (group === "hints") config.hints = val === "true";
+          syncParamButtons();
+        });
+      });
+      syncParamButtons();
+
+      // 音效開關（同步控制音效與背景音樂）
+      const btnSound = document.getElementById("btn-sound");
+      btnSound.addEventListener("click", () => {
+        config.sound = !config.sound;
+        btnSound.textContent = config.sound ? "🔊 音效開" : "🔇 靜音";
+        if (config.sound && isPlaying) {
+          startBgm();
+        } else {
+          stopBgm();
+        }
+      });
+
+      function showFeedback(text, type = "neutral") {
+        feedbackBanner.textContent = text;
+        feedbackBanner.className =
+          type === "good"
+            ? "rounded-2xl bg-emerald-50 border-2 border-emerald-300 px-5 py-3 text-center text-xl sm:text-2xl font-black text-emerald-900"
+            : type === "soft"
+            ? "rounded-2xl bg-amber-50 border-2 border-amber-300 px-5 py-3 text-center text-xl sm:text-2xl font-black text-amber-900"
+            : "rounded-2xl bg-slate-100 border-2 border-slate-200 px-5 py-3 text-center text-xl sm:text-2xl font-black text-[#1E3A5F]";
+      }
+
+      function spawnFloatText(x, y, text, colorClass) {
+        const el = document.createElement("div");
+        el.textContent = text;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.className = `float-feedback pointer-events-none absolute z-20 text-xl sm:text-2xl font-black whitespace-nowrap ${colorClass}`;
+        playfield.appendChild(el);
+        setTimeout(() => el.remove(), 920);
+      }
+
+      function pickItem() {
+        const r = Math.random();
+        if (config.level === 1) return r < 0.65 ? ITEMS[0] : ITEMS[r < 0.85 ? 2 : 3];
+        if (config.level === 2) return r < 0.52 ? ITEMS[0] : ITEMS[r < 0.78 ? 2 : 3];
+        if (r < 0.45) return ITEMS[0];
+        if (r < 0.72) return ITEMS[1];
+        return ITEMS[r < 0.88 ? 2 : 3];
+      }
+
+      function spawnToken() {
+        if (!isPlaying) return;
+        const item = pickItem();
+        const size = 112;
+        const pad = 16;
+        const maxX = Math.max(pad, playfield.clientWidth - size - pad);
+        const maxY = Math.max(pad, playfield.clientHeight - size - pad);
+
+        let x = pad + Math.random() * (maxX - pad);
+        let y = pad + Math.random() * (maxY - pad);
+
+        // 避免與現有圖示重疊
+        const existing = [...playfield.querySelectorAll(".game-token")];
+        for (let attempt = 0; attempt < 12; attempt++) {
+          const overlaps = existing.some((el) => {
+            const ex = parseFloat(el.style.left) || 0;
+            const ey = parseFloat(el.style.top) || 0;
+            return Math.hypot(ex - x, ey - y) < 120;
+          });
+          if (!overlaps) break;
+          x = pad + Math.random() * (maxX - pad);
+          y = pad + Math.random() * (maxY - pad);
+        }
+
+        const isExpectedTarget = item.id === "green" || (config.level === 3 && item.id === "sanbao");
+        if (isExpectedTarget) totalTargets += 1;
+
+        const bornAt = performance.now();
+        const token = document.createElement("button");
+        token.type = "button";
+        token.style.left = `${x}px`;
+        token.style.top = `${y}px`;
+        token.className =
+          "game-token token-enter absolute w-28 h-28 rounded-3xl bg-white border-4 border-[#1E3A5F]/25 shadow-lg flex flex-col items-center justify-center gap-1 cursor-pointer active:scale-95 transition";
+        const iconMarkup = item.id === "sanbao"
+          ? `<span class="flex items-center justify-center leading-none">${item.icon}</span>`
+          : `<span class="text-4xl leading-none">${item.icon}</span>`;
+        token.innerHTML = `
+          ${iconMarkup}
+          ${config.hints ? `<span class="text-sm font-black text-[#1E3A5F]">${item.label}</span>` : ""}
+        `;
+
+        // 阻擋瀏覽器預設右鍵選單
+        token.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        token.addEventListener("mousedown", (e) => {
+          if (!isPlaying) return;
+          e.preventDefault();
+          const isLeft = e.button === 0;
+          const isRight = e.button === 2;
+
+          const validClick =
+            (item.id === "green" && isLeft) ||
+            (config.level === 3 && item.id === "sanbao" && isRight);
+
+          if (validClick) {
+            hits += 1;
+            combo += 1;
+            score += 1;
+            reactionTimes.push(performance.now() - bornAt);
+            hudScore.textContent = score;
+
+            if (combo >= 2) {
+              hudCombo.textContent = `🔥 連對 ${combo} 次`;
+              hudCombo.classList.remove("hidden", "combo-bump");
+              void hudCombo.offsetWidth;
+              hudCombo.classList.add("combo-bump");
+            } else {
+              hudCombo.classList.add("hidden");
+            }
+
+            const praise = PRAISE_LIST[Math.floor(Math.random() * PRAISE_LIST.length)];
+            showFeedback(combo >= 2 ? `🔥 連對 ${combo} 次！${praise}` : praise, "good");
+            spawnFloatText(x + 56, y + 20, "+1 太棒了！", "text-emerald-700");
+            playTone(combo >= 2 ? 740 : 660, 0.14);
+            token.remove();
+          } else {
+            combo = 0;
+            hudCombo.classList.add("hidden");
+            let msg = COMFORT_LIST[Math.floor(Math.random() * COMFORT_LIST.length)];
+            if (item.id === "green" && isRight) {
+              msg = "行人綠燈要請按「滑鼠左鍵」喔，不扣分！";
+            } else if (config.level === 3 && item.id === "sanbao" && isLeft) {
+              msg = "馬路三寶要請按「滑鼠右鍵」警示避開喔，不扣分！";
+            }
+            showFeedback(msg, "soft");
+            spawnFloatText(x + 56, y + 20, "不扣分，再看看", "text-amber-700");
+            playTone(260, 0.18);
+            playfield.classList.remove("canvas-shake");
+            void playfield.offsetWidth;
+            playfield.classList.add("canvas-shake");
+            token.remove();
+          }
+        });
+
+        playfield.appendChild(token);
+
+        setTimeout(() => {
+          if (token.isConnected) {
+            token.classList.remove("token-enter");
+            token.classList.add("token-exit");
+            setTimeout(() => token.remove(), 250);
+          }
+        }, config.duration);
+      }
+
+      // 全畫布阻擋預設右鍵選單
+      playfield.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      function startGame() {
+        isPlaying = true;
+        remaining = config.totalTime;
+        score = 0;
+        combo = 0;
+        totalTargets = 0;
+        hits = 0;
+        reactionTimes = [];
+
+        hudTime.textContent = remaining;
+        hudScore.textContent = 0;
+        hudCombo.classList.add("hidden");
+        playfield.innerHTML = "";
+
+        startScreen.classList.add("hidden");
+        if (settingsSection) settingsSection.classList.add("hidden");
+        resultScreen.classList.add("hidden");
+        gameScreen.classList.remove("hidden");
+        gameScreen.classList.add("flex");
+
+        showFeedback(
+          config.level === 3
+            ? "第三關：行人綠燈按左鍵，馬路三寶按右鍵警示避開，紅燈與路障別點！"
+            : "看到行人綠燈就按左鍵，紅燈與路障別點！",
+          "neutral"
+        );
+
+        spawnToken();
+        startBgm();
+        spawnId = setInterval(spawnToken, config.level === 1 ? 1550 : 1200);
+        timerId = setInterval(() => {
+          remaining -= 1;
+          hudTime.textContent = remaining;
+          if (remaining <= 0) finishGame();
+        }, 1000);
+      }
+
+      function finishGame() {
+        isPlaying = false;
+        stopBgm();
+        clearInterval(timerId);
+        clearInterval(spawnId);
+        playfield.innerHTML = "";
+
+        gameScreen.classList.add("hidden");
+        gameScreen.classList.remove("flex");
+        resultScreen.classList.remove("hidden");
+
+        const acc = totalTargets > 0 ? Math.round((hits / totalTargets) * 100) : 0;
+        const avgMs =
+          reactionTimes.length > 0
+            ? `${(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length / 1000).toFixed(2)} 秒`
+            : "-";
+
+        document.getElementById("res-score").textContent = `${score} 分`;
+        document.getElementById("res-total").textContent = totalTargets;
+        document.getElementById("res-accuracy").textContent = `${acc}%`;
+        document.getElementById("res-reaction").textContent = avgMs;
+      }
+
+      document.getElementById("btn-start").addEventListener("click", startGame);
+      document.getElementById("btn-replay").addEventListener("click", startGame);
+      document.getElementById("btn-stop").addEventListener("click", finishGame);
+      document.getElementById("btn-home").addEventListener("click", () => {
+        resultScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+        if (!isLocked && settingsSection) settingsSection.classList.remove("hidden");
+      });
+    });
+  </script>
+</body>
+</html>
