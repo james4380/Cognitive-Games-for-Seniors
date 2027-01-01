@@ -139,74 +139,6 @@
       </button>
     </section>
 
-    <!-- ==================== 第二頁 #screen-settings：即時生效參數面板（?locked=1 會自動移除） ==================== -->
-    <section id="screen-settings" class="bg-white rounded-3xl shadow-md border-2 border-[#1E3A5F]/15 p-6 sm:p-8 flex flex-col gap-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#1E3A5F]">⚙️ 參數設定（點選後即時生效）</h2>
-        <p id="settings-status" class="text-lg sm:text-xl font-bold text-[#C2410C] mt-1">
-          目前設定已即時生效：第二關（進階）・中速（3.5 秒）・60 秒・開啟提示
-        </p>
-      </div>
-
-      <!-- 參數 1：關卡難度 -->
-      <div class="flex flex-col gap-2">
-        <div class="text-xl font-black text-[#1E3A5F]">1. 關卡難度</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" data-group="level">
-          <button type="button" data-value="1" class="param-btn p-4 rounded-2xl border-2 text-left font-bold cursor-pointer">
-            <div class="text-xl font-black">第一關（基礎）</div>
-            <div class="text-base opacity-85">只點綠燈・少數紅燈</div>
-          </button>
-          <button type="button" data-value="2" class="param-btn p-4 rounded-2xl border-2 text-left font-bold cursor-pointer">
-            <div class="text-xl font-black">第二關（進階）</div>
-            <div class="text-base opacity-85">只點綠燈・紅燈與路障較多</div>
-          </button>
-          <button type="button" data-value="3" class="param-btn p-4 rounded-2xl border-2 text-left font-bold cursor-pointer">
-            <div class="text-xl font-black">第三關（挑戰）</div>
-            <div class="text-base opacity-85">綠燈左鍵・馬路三寶右鍵</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- 參數 2：停留時間（出現速度） -->
-      <div class="flex flex-col gap-2">
-        <div class="text-xl font-black text-[#1E3A5F]">2. 停留時間（出現速度）</div>
-        <div class="grid grid-cols-3 gap-3" data-group="duration">
-          <button type="button" data-value="5000" class="param-btn p-4 rounded-2xl border-2 font-bold cursor-pointer">
-            <div class="text-xl font-black">慢速</div>
-            <div class="text-base opacity-85">5.0 秒</div>
-          </button>
-          <button type="button" data-value="3500" class="param-btn p-4 rounded-2xl border-2 font-bold cursor-pointer">
-            <div class="text-xl font-black">中速</div>
-            <div class="text-base opacity-85">3.5 秒</div>
-          </button>
-          <button type="button" data-value="2500" class="param-btn p-4 rounded-2xl border-2 font-bold cursor-pointer">
-            <div class="text-xl font-black">快速</div>
-            <div class="text-base opacity-85">2.5 秒</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- 參數 3：遊戲時間 & 參數 4：提示模式 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div class="flex flex-col gap-2">
-          <div class="text-xl font-black text-[#1E3A5F]">3. 遊戲時間</div>
-          <div class="grid grid-cols-3 gap-2" data-group="totalTime">
-            <button type="button" data-value="45" class="param-btn py-3 rounded-2xl border-2 text-xl font-black cursor-pointer">45 秒</button>
-            <button type="button" data-value="60" class="param-btn py-3 rounded-2xl border-2 text-xl font-black cursor-pointer">60 秒</button>
-            <button type="button" data-value="90" class="param-btn py-3 rounded-2xl border-2 text-xl font-black cursor-pointer">90 秒</button>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-2">
-          <div class="text-xl font-black text-[#1E3A5F]">4. 提示模式</div>
-          <div class="grid grid-cols-2 gap-2" data-group="hints">
-            <button type="button" data-value="true" class="param-btn py-3 rounded-2xl border-2 text-xl font-black cursor-pointer">開啟提示</button>
-            <button type="button" data-value="false" class="param-btn py-3 rounded-2xl border-2 text-xl font-black cursor-pointer">關閉提示</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== 遊戲進行畫面 #screen-game ==================== -->
     <section id="screen-game" class="hidden flex-col gap-4">
       <div class="bg-white rounded-3xl border-2 border-[#1E3A5F]/15 px-5 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
@@ -321,7 +253,8 @@
       };
 
       const settingsSection = document.getElementById("screen-settings");
-      if (isLocked && settingsSection) {
+      // 直接移除第二頁參數面板，確保放上 GitHub 主網址時只顯示第一頁
+      if (settingsSection) {
         settingsSection.remove();
       }
 
